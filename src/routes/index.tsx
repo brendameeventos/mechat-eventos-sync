@@ -113,8 +113,8 @@ function Hero() {
             Transforme seu WhatsApp em uma <span className="text-brand">central de atendimento</span> e vendas
           </h1>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl">
-            O MeChat unifica conversas, leads e propostas em um único ambiente — conectado nativamente ao
-            sistema que você já usa para gerir seus eventos.
+            Gerencie atendimentos, acompanhe leads e elabore propostas em um só lugar. Com o MeChat,
+            tudo fica conectado de forma nativa ao sistema que já faz parte da sua operação.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#demo" className="btn-primary">
