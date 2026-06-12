@@ -137,8 +137,6 @@ function Hero() {
             <InboxMockup />
           </div>
         </div>
-
-        <ConversationMockup />
       </div>
     </section>
   );
