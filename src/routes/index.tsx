@@ -32,6 +32,7 @@ import {
 import { useState } from "react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
+import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
