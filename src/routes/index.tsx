@@ -794,7 +794,7 @@ function Channels() {
           <span className="eyebrow">Multicanal</span>
           <h2 className="mt-4 text-3xl md:text-5xl font-bold">WhatsApp + Instagram, no mesmo lugar.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Receba mensagens do Instagram Direct e atenda pelo mesmo lugar.
+            Integre WhatsApp e Instagram Direct em uma única central de atendimento. Facilite a gestão das conversas, mantenha o histórico de cada cliente sempre acessível e proporcione uma experiência de atendimento mais ágil, organizada e profissional para sua equipe e seus clientes.
           </p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-8">
