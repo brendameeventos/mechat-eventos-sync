@@ -20,8 +20,18 @@ import {
   PhoneCall,
   Workflow,
   ChevronDown,
+  Filter,
+  Plus,
+  ArrowUpDown,
+  CheckSquare,
+  Settings,
+  Bell,
+  BarChart2,
+  Info,
 } from "lucide-react";
 import { useState } from "react";
+import mechatLogo from "@/assets/mechat-logo.png.asset.json";
+import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -67,9 +77,8 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
       <div className="container-page flex h-16 items-center justify-between">
-        <a href="#" className="flex items-center gap-2 font-display font-bold text-lg">
-          <Logo />
-          <span>MeChat</span>
+        <a href="#" className="flex items-center">
+          <img src={mechatLogo.url} alt="MeChat by meeventos" className="h-9 w-auto" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#recursos" className="hover:text-foreground transition-colors">Recursos</a>
@@ -88,14 +97,6 @@ function Header() {
   );
 }
 
-function Logo() {
-  return (
-    <span className="grid place-items-center h-8 w-8 rounded-lg bg-brand text-white shadow-[0_8px_24px_-8px_var(--brand)]">
-      <MessageCircle className="h-4 w-4" strokeWidth={2.5} />
-    </span>
-  );
-}
-
 /* ------------------------------ HERO ------------------------------ */
 
 function Hero() {
@@ -104,152 +105,210 @@ function Hero() {
       <div className="absolute inset-0 grid-bg pointer-events-none" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] glow-brand pointer-events-none" />
 
-      <div className="container-page relative pt-20 pb-24 lg:pt-28 lg:pb-32">
-        <div className="max-w-3xl">
-          <span className="eyebrow">
-            <Sparkles className="h-3.5 w-3.5" /> Integrado à plataforma MeEventos
-          </span>
-          <h1 className="mt-5 text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
-            Transforme seu WhatsApp em uma <span className="text-brand">central de atendimento</span> e vendas
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl">
-            Gerencie atendimentos, acompanhe leads e elabore propostas em um só lugar. Com o MeChat,
-            tudo fica conectado de forma nativa ao sistema que já faz parte da sua operação.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#demo" className="btn-primary">
-              Solicitar demonstração <ArrowRight className="h-4 w-4" />
-            </a>
-            <a href="#recursos" className="btn-ghost">
-              Conhecer recursos
-            </a>
+      <div className="container-page relative pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div>
+            <span className="eyebrow">
+              <Sparkles className="h-3.5 w-3.5" /> Integrado à plataforma MeEventos
+            </span>
+            <h1 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+              Transforme seu WhatsApp em uma <span className="text-brand">central de atendimento</span> e vendas
+            </h1>
+            <p className="mt-6 text-lg text-muted-foreground max-w-xl">
+              Gerencie atendimentos, acompanhe leads e elabore propostas em um só lugar. Com o MeChat,
+              tudo fica conectado de forma nativa ao sistema que já faz parte da sua operação.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#demo" className="btn-primary">
+                Solicitar demonstração <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#recursos" className="btn-ghost">
+                Conhecer recursos
+              </a>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
+              <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Sem fidelidade</span>
+              <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Múltiplos atendentes</span>
+            </div>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Sem fidelidade</span>
-            <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> API Oficial ou Não Oficial</span>
-            <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Múltiplos atendentes</span>
+
+          <div className="relative">
+            <div className="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-brand/25 via-transparent to-brand-soft/40 blur-2xl" />
+            <InboxMockup />
           </div>
         </div>
 
-        <HeroMockup />
+        <ConversationMockup />
       </div>
     </section>
   );
 }
 
-function HeroMockup() {
+/* MOCKUP 1 — Mensagens inbox (privacy-safe reconstruction of print1) */
+function InboxMockup() {
+  const convos = [
+    { name: "Cliente 1", msg: "Boa noite! Tudo bem? Gostaria de saber...", time: "19:12", initial: "C1", color: "bg-brand", tag: true },
+    { name: "Cliente 2", msg: "Boa noite, obrigada! Passando só pra dizer...", time: "18:53", initial: "C2", color: "bg-foreground", crown: "Plano A" },
+    { name: "Cliente 3", msg: "Qual horário fica melhor pra você? 16:4...", time: "18:20", initial: "C3", color: "bg-brand-deep", crown: "Plano B" },
+    { name: "Cliente 4", msg: "Olá! Sou da equipe de Customer Success d...", time: "10:29", initial: "C4", color: "bg-muted-foreground", crown: "Plano B" },
+  ];
   return (
-    <div className="relative mt-16 lg:mt-20">
-      <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand/20 via-transparent to-brand-soft/30 blur-2xl" />
-      <div className="relative rounded-2xl border border-border bg-card shadow-2xl shadow-brand/10 overflow-hidden">
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/40">
-          <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-brand-soft" />
-          <span className="h-2.5 w-2.5 rounded-full bg-brand" />
-          <span className="ml-3 text-xs text-muted-foreground font-mono">app.mechat.com.br/atendimentos</span>
-        </div>
+    <div className="relative rounded-2xl border border-border bg-card shadow-2xl shadow-brand/10 overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-brand text-white">
+        <img src={mechatLogo.url} alt="" className="h-4 w-auto brightness-0 invert" />
+        <span className="text-xs font-medium">MeChat — Mensagens</span>
+      </div>
+      <div className="grid grid-cols-12 min-h-[460px]">
+        {/* Sidebar */}
+        <aside className="col-span-1 flex flex-col items-center gap-3 py-4 border-r border-border bg-muted/40">
+          {[MessageCircle, Users, Filter, Inbox, BarChart2, Settings].map((Icon, i) => (
+            <span key={i} className={`h-7 w-7 rounded-md grid place-items-center ${i === 0 ? "bg-brand/15 text-brand-deep" : "text-muted-foreground"}`}>
+              <Icon className="h-3.5 w-3.5" />
+            </span>
+          ))}
+          <span className="mt-auto h-7 w-7 rounded-md grid place-items-center text-muted-foreground">
+            <Bell className="h-3.5 w-3.5" />
+          </span>
+        </aside>
 
-        <div className="grid grid-cols-12 min-h-[440px]">
-          {/* Sidebar */}
-          <aside className="col-span-2 hidden md:flex flex-col gap-1 p-3 border-r border-border bg-muted/30">
-            {[
-              { icon: Inbox, label: "Caixa" },
-              { icon: Users, label: "Equipe" },
-              { icon: TrendingUp, label: "Funil" },
-              { icon: FileText, label: "Propostas" },
-              { icon: BarChart3, label: "Relatórios" },
-            ].map((item, i) => (
-              <div
-                key={item.label}
-                className={`flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium ${
-                  i === 0 ? "bg-brand/10 text-brand-deep" : "text-muted-foreground"
-                }`}
-              >
-                <item.icon className="h-3.5 w-3.5" />
-                {item.label}
-              </div>
-            ))}
-          </aside>
-
-          {/* Conversation list */}
-          <div className="col-span-12 md:col-span-4 border-r border-border">
-            <div className="p-3 border-b border-border flex items-center gap-2">
-              <Search className="h-3.5 w-3.5 text-muted-foreground" />
-              <span className="text-xs text-muted-foreground">Buscar conversa…</span>
+        {/* Conversation list */}
+        <div className="col-span-11">
+          <div className="px-4 py-3 border-b border-border flex items-center justify-between">
+            <h3 className="font-display font-bold text-base">Mensagens</h3>
+            <div className="flex items-center gap-1.5 text-muted-foreground">
+              <CheckSquare className="h-3.5 w-3.5" />
+              <ArrowUpDown className="h-3.5 w-3.5" />
+              <Filter className="h-3.5 w-3.5" />
+              <span className="h-6 w-6 rounded-md bg-brand text-white grid place-items-center">
+                <Plus className="h-3.5 w-3.5" />
+              </span>
             </div>
-            {[
-              { name: "Mariana Costa", msg: "Vocês têm disponibilidade dia 18?", time: "agora", unread: 2, color: "bg-brand" },
-              { name: "Pedro Lima", msg: "Posso receber a proposta?", time: "2m", unread: 1, color: "bg-foreground" },
-              { name: "Buffet Lumiere", msg: "Confirmado para sábado ✓", time: "12m", color: "bg-muted-foreground" },
-              { name: "Júlia Andrade", msg: "Ótimo, vou conversar com meu marido", time: "1h", color: "bg-brand-deep" },
-            ].map((c, i) => (
-              <div
-                key={c.name}
-                className={`flex items-start gap-3 px-3 py-3 border-b border-border ${
-                  i === 0 ? "bg-brand/5" : ""
-                }`}
-              >
-                <div className={`h-9 w-9 rounded-full ${c.color} text-white grid place-items-center text-xs font-semibold`}>
-                  {c.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+          </div>
+          <div className="px-3 py-2 flex items-center gap-2">
+            <div className="flex-1 h-8 rounded-md border border-border bg-muted/40 px-2.5 flex items-center gap-2">
+              <Search className="h-3 w-3 text-muted-foreground" />
+              <span className="text-xs text-muted-foreground">Buscar por nome ou telefone</span>
+            </div>
+            <span className="relative grid place-items-center h-8 w-8 rounded-md border border-border">
+              <Filter className="h-3.5 w-3.5 text-muted-foreground" />
+              <span className="absolute -top-1.5 -right-1.5 h-4 min-w-4 px-1 rounded-full bg-brand text-white text-[9px] font-bold grid place-items-center">1</span>
+            </span>
+          </div>
+          <div className="px-3 pb-2 flex items-center gap-2 border-b border-border">
+            <span className="text-xs font-semibold pb-2 border-b-2 border-brand text-foreground flex items-center gap-1.5">
+              Entrada <span className="h-4 min-w-4 px-1 rounded-md bg-muted text-[10px] grid place-items-center">{convos.length}</span>
+            </span>
+            <span className="text-xs text-muted-foreground pb-2">Esperando</span>
+            <span className="text-xs text-muted-foreground pb-2">Finalizado</span>
+          </div>
+
+          {convos.map((c, i) => (
+            <div key={i} className="px-3 py-3 border-b border-border">
+              <div className="flex items-start gap-2.5">
+                <div className="relative">
+                  <div className={`h-9 w-9 rounded-full ${c.color} text-white grid place-items-center text-[10px] font-semibold`}>
+                    {c.initial}
+                  </div>
+                  <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-[#25D366] grid place-items-center border-2 border-card">
+                    <MessageCircle className="h-2 w-2 text-white" />
+                  </span>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-center">
-                    <p className="text-sm font-semibold truncate">{c.name}</p>
+                    <p className="text-xs font-semibold truncate">{c.name}</p>
                     <span className="text-[10px] text-muted-foreground">{c.time}</span>
                   </div>
-                  <p className="text-xs text-muted-foreground truncate">{c.msg}</p>
+                  <p className="text-[11px] text-muted-foreground truncate mt-0.5">{c.msg}</p>
+                  <div className="flex items-center gap-1.5 mt-1.5">
+                    {c.crown && (
+                      <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-brand/10 text-brand-deep">
+                        ★ {c.crown}
+                      </span>
+                    )}
+                    {c.tag && (
+                      <span className="text-[9px] px-1.5 py-0.5 rounded border border-border text-muted-foreground">🏷</span>
+                    )}
+                  </div>
                 </div>
-                {c.unread && (
-                  <span className="ml-1 h-5 min-w-5 px-1.5 rounded-full bg-brand text-white text-[10px] font-bold grid place-items-center">
-                    {c.unread}
-                  </span>
-                )}
+                <div className="flex flex-col items-end gap-1">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full border border-border text-muted-foreground">Setor</span>
+                  <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-          {/* Chat + context */}
-          <div className="col-span-12 md:col-span-6 flex flex-col">
-            <div className="p-3 border-b border-border flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-brand text-white grid place-items-center text-xs font-semibold">MC</div>
-                <div>
-                  <p className="text-sm font-semibold">Mariana Costa</p>
-                  <p className="text-[10px] text-muted-foreground flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand inline-block" /> Atribuída a Você · Setor Vendas
-                  </p>
-                </div>
-              </div>
-              <span className="text-[10px] font-semibold px-2 py-1 rounded-full bg-brand/10 text-brand-deep">
-                Lead quente
+/* MOCKUP 2 — Single conversation view (privacy-safe reconstruction) */
+function ConversationMockup() {
+  return (
+    <div className="relative mt-16 lg:mt-20">
+      <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand/15 via-transparent to-brand-soft/20 blur-2xl" />
+      <div className="relative rounded-2xl border border-border bg-card shadow-2xl shadow-brand/10 overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-card">
+          <div className="flex items-center gap-3">
+            <div className="relative">
+              <div className="h-10 w-10 rounded-full bg-brand text-white grid place-items-center text-xs font-semibold">C1</div>
+              <span className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full bg-[#25D366] grid place-items-center border-2 border-card">
+                <MessageCircle className="h-2.5 w-2.5 text-white" />
               </span>
             </div>
-            <div className="flex-1 p-4 space-y-3 bg-muted/20">
-              <Bubble side="left">Olá! Vocês têm disponibilidade para casamento dia 18 de outubro?</Bubble>
-              <Bubble side="right" brand>
-                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide opacity-90 mb-1">
-                  <Calendar className="h-3 w-3" /> Consultando MeEventos…
-                </span>
-                Sim! Temos 2 espaços livres nessa data. Posso enviar uma proposta?
-              </Bubble>
-              <Bubble side="left">Sim, por favor 🙏</Bubble>
-              <div className="rounded-xl border border-brand/30 bg-brand/5 p-3 max-w-sm">
-                <p className="text-[10px] uppercase tracking-wide text-brand-deep font-semibold flex items-center gap-1.5">
-                  <FileText className="h-3 w-3" /> Proposta gerada
-                </p>
-                <p className="text-sm font-semibold mt-1">Casamento — 18/10 · Salão Cristal</p>
-                <p className="text-xs text-muted-foreground">R$ 24.800 · Enviada via MeEventos</p>
-              </div>
-            </div>
-            <div className="p-3 border-t border-border flex items-center gap-2">
-              <div className="flex-1 h-9 rounded-full border border-border bg-background px-3 grid place-items-start content-center">
-                <span className="text-xs text-muted-foreground self-center">Digite uma resposta…</span>
-              </div>
-              <button className="h-9 w-9 grid place-items-center rounded-full bg-brand text-white">
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            <div>
+              <p className="text-sm font-semibold flex items-center gap-2">
+                Cliente 1
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand/10 text-brand-deep flex items-center gap-1">★ Cadastrar</span>
+              </p>
+              <span className="text-[10px] px-1.5 py-0.5 mt-1 inline-block rounded border border-border text-muted-foreground">🏷</span>
             </div>
           </div>
+          <span className="text-[10px] px-2.5 py-1 rounded-full border border-border text-muted-foreground">Setor</span>
+        </div>
+
+        <div className="p-6 bg-muted/20 min-h-[280px] space-y-4">
+          <div className="flex items-center justify-center gap-2">
+            <span className="h-7 w-7 rounded-md border border-border bg-card grid place-items-center text-muted-foreground">
+              <ArrowRight className="h-3.5 w-3.5 -rotate-90" />
+            </span>
+            <span className="h-7 w-7 rounded-md border border-border bg-card grid place-items-center text-muted-foreground">≡</span>
+          </div>
+          <div className="flex justify-center">
+            <span className="text-[10px] px-2.5 py-1 rounded-md bg-card border border-border text-muted-foreground">Hoje</span>
+          </div>
+
+          <div className="max-w-xl rounded-xl bg-card border border-border px-4 py-3 text-sm shadow-sm">
+            <p>Boa noite! Tudo bem?</p>
+            <p className="mt-2">
+              Sou o <strong>Cliente 1</strong>, gostaria de saber se o espaço estará disponível
+              para o dia <span className="text-brand underline underline-offset-2">18/06/2027</span> para 50 convidados,
+              além de mais informações sobre a infraestrutura.
+            </p>
+            <p className="mt-2">Aguardo retorno.</p>
+            <p className="mt-2">Obrigado!</p>
+            <p className="mt-2 text-right text-[10px] text-muted-foreground">19:12</p>
+          </div>
+
+          <div className="flex justify-end">
+            <div className="max-w-md rounded-xl bg-brand text-white px-4 py-3 text-sm shadow-sm">
+              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide opacity-90 mb-1">
+                <Calendar className="h-3 w-3" /> Consultando MeEventos…
+              </span>
+              Olá! Temos disponibilidade para 18/06/2027. Posso te enviar a proposta com os detalhes
+              da infraestrutura?
+            </div>
+          </div>
+        </div>
+
+        <div className="p-3 border-t border-border flex items-center gap-2">
+          <div className="flex-1 h-9 rounded-full border border-border bg-background px-3 flex items-center">
+            <span className="text-xs text-muted-foreground">Digite uma resposta…</span>
+          </div>
+          <button className="h-9 w-9 grid place-items-center rounded-full bg-brand text-white">
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </div>
@@ -274,26 +333,119 @@ function Bubble({ children, side, brand }: { children: React.ReactNode; side: "l
   );
 }
 
-/* ------------------------------ SOCIAL PROOF / STATS ------------------------------ */
+/* ------------------------------ SOCIAL PROOF — CHARTS ------------------------------ */
 
 function SocialProof() {
-  const stats = [
-    { value: "21×", label: "mais chances de converter respondendo um lead em até 5 minutos" },
-    { value: "78%", label: "dos consumidores compram da primeira empresa que responde" },
-    { value: "85%", label: "afirmam que a rapidez no atendimento influencia voltar a comprar" },
-    { value: "69%", label: "pagariam mais por uma experiência de atendimento melhor" },
-  ];
   return (
     <section className="border-y border-border bg-muted/30">
-      <div className="container-page py-12 grid grid-cols-2 lg:grid-cols-4 gap-8">
-        {stats.map((s) => (
-          <div key={s.value}>
-            <p className="font-display text-3xl md:text-4xl font-bold text-brand-deep">{s.value}</p>
-            <p className="mt-2 text-sm text-muted-foreground leading-snug">{s.label}</p>
+      <div className="container-page py-16">
+        <div className="max-w-2xl">
+          <span className="eyebrow">Por que responder rápido importa</span>
+          <h2 className="mt-3 text-2xl md:text-3xl font-bold leading-tight">
+            O comportamento do consumidor já mudou — e quem responde primeiro vende mais.
+          </h2>
+        </div>
+
+        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* 21x — multiplier bar */}
+          <div className="rounded-2xl border border-border bg-card p-6">
+            <p className="font-display text-4xl font-bold text-brand-deep">21×</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Mais chances de converter respondendo em até 5 minutos.
+            </p>
+            <div className="mt-5 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] w-16 text-muted-foreground">5 min</span>
+                <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
+                  <div className="h-full bg-brand rounded-full" style={{ width: "100%" }} />
+                </div>
+                <span className="text-[10px] font-semibold w-8 text-right">21×</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] w-16 text-muted-foreground">30 min</span>
+                <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
+                  <div className="h-full bg-brand/60 rounded-full" style={{ width: "40%" }} />
+                </div>
+                <span className="text-[10px] font-semibold w-8 text-right">8×</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] w-16 text-muted-foreground">1 h+</span>
+                <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
+                  <div className="h-full bg-brand/30 rounded-full" style={{ width: "8%" }} />
+                </div>
+                <span className="text-[10px] font-semibold w-8 text-right">1×</span>
+              </div>
+            </div>
           </div>
-        ))}
+
+          {/* 78% — donut */}
+          <div className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center text-center">
+            <Donut percent={78} />
+            <p className="mt-4 text-sm font-semibold">78% dos consumidores</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              compram da primeira empresa que responde ao contato.
+            </p>
+          </div>
+
+          {/* 87% — donut */}
+          <div className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center text-center">
+            <Donut percent={87} />
+            <p className="mt-4 text-sm font-semibold">87% preferem</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              comprar de empresas que oferecem uma boa experiência.
+            </p>
+          </div>
+
+          {/* 69% — bar comparison */}
+          <div className="rounded-2xl border border-border bg-card p-6">
+            <p className="font-display text-4xl font-bold text-brand-deep">69%</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              pagariam mais por uma experiência de atendimento melhor.
+            </p>
+            <div className="mt-6 flex items-end gap-3 h-24">
+              <div className="flex-1 flex flex-col items-center gap-1.5">
+                <div className="w-full bg-muted rounded-t-md" style={{ height: "31%" }} />
+                <span className="text-[10px] text-muted-foreground">31%</span>
+                <span className="text-[10px] text-muted-foreground leading-none">Não</span>
+              </div>
+              <div className="flex-1 flex flex-col items-center gap-1.5">
+                <div className="w-full bg-brand rounded-t-md" style={{ height: "100%" }} />
+                <span className="text-[10px] font-bold text-brand-deep">69%</span>
+                <span className="text-[10px] text-muted-foreground leading-none">Sim</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function Donut({ percent }: { percent: number }) {
+  const r = 32;
+  const c = 2 * Math.PI * r;
+  const offset = c - (percent / 100) * c;
+  return (
+    <div className="relative h-24 w-24">
+      <svg viewBox="0 0 80 80" className="h-24 w-24 -rotate-90">
+        <circle cx="40" cy="40" r={r} stroke="currentColor" strokeWidth="10" fill="none" className="text-muted" />
+        <circle
+          cx="40"
+          cy="40"
+          r={r}
+          stroke="currentColor"
+          strokeWidth="10"
+          fill="none"
+          strokeDasharray={c}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+          className="text-brand"
+        />
+      </svg>
+      <div className="absolute inset-0 grid place-items-center">
+        <span className="font-display text-xl font-bold">{percent}%</span>
+      </div>
+    </div>
   );
 }
 
@@ -319,7 +471,7 @@ function Challenges() {
             O WhatsApp é o canal principal — mas raramente é organizado o suficiente.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Sua empresa enfrenta alguma destas situações no dia a dia?
+            Se a sua empresa enfrenta alguma destas situações no dia a dia, o MeChat é pra você.
           </p>
         </div>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -346,7 +498,7 @@ function ComparisonTable() {
     ["Um celular para toda a equipe", "Atendimento compartilhado com múltiplos usuários"],
     ["Conversas perdidas", "Histórico completo e centralizado"],
     ["Falta de acompanhamento", "Relatórios e métricas de desempenho"],
-    ["Respostas demoradas", "Distribuição inteligente e respostas rápidas"],
+    ["Respostas demoradas", "Possibilidade de distribuição inteligente e respostas rápidas"],
     ["Dependência de pessoas", "Processos estruturados e automatizados"],
     ["Informações espalhadas", "Dados integrados à MeEventos em tempo real"],
     ["Controle manual de vendas", "Gestão de oportunidades integrada"],
@@ -420,25 +572,26 @@ function FeatureGrid() {
             icon={TrendingUp}
             title="Gestão de oportunidades"
             description="Registre leads, acompanhe negociações e converta sem sair da conversa."
-            bullets={["Funil de vendas", "Leads", "Propostas"]}
+            bullets={["Funil de vendas", "Registre Leads", "Confeccione Propostas"]}
           />
           <FeatureCard
             icon={Bot}
             title="IA e automação"
             description="Mensagens automáticas, fluxos, respostas rápidas e assistente de IA integrado."
             bullets={["Assistente de IA", "Fluxos automatizados", "Agendamento de mensagens"]}
+            note="Recurso com valor extra"
           />
           <FeatureCard
             icon={BarChart3}
             title="Relatórios e métricas"
             description="Acompanhe desempenho de cada atendente, fila e canal em tempo real."
-            bullets={["Métricas por atendente", "SLA de resposta", "Produtividade"]}
+            bullets={["Métricas por atendente", "SLA de resposta", "Produtividade", "E muito mais!"]}
           />
           <FeatureCard
             icon={Instagram}
             title="Multicanal"
-            description="WhatsApp e Instagram no mesmo ambiente, com histórico unificado."
-            bullets={["WhatsApp", "Instagram Direct", "Histórico unificado"]}
+            description="WhatsApp e Instagram Direct no mesmo ambiente de atendimento."
+            bullets={["WhatsApp", "Instagram Direct"]}
           />
         </div>
       </div>
@@ -451,11 +604,13 @@ function FeatureCard({
   title,
   description,
   bullets,
+  note,
 }: {
   icon: typeof Users;
   title: string;
   description: string;
   bullets: string[];
+  note?: string;
 }) {
   return (
     <div className="group rounded-2xl border border-border bg-card p-6 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/5 transition-all">
@@ -471,11 +626,16 @@ function FeatureCard({
           </li>
         ))}
       </ul>
+      {note && (
+        <p className="mt-4 text-[11px] text-muted-foreground italic flex items-center gap-1.5 border-t border-border pt-3">
+          <Info className="h-3 w-3" /> {note}
+        </p>
+      )}
     </div>
   );
 }
 
-/* ------------------------------ INTEGRATION (the big one) ------------------------------ */
+/* ------------------------------ INTEGRATION ------------------------------ */
 
 function Integration() {
   return (
@@ -512,8 +672,11 @@ function Integration() {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative space-y-6">
           <div className="absolute -inset-8 rounded-full bg-brand/20 blur-3xl" />
+          <div className="relative rounded-2xl border border-border bg-card shadow-2xl overflow-hidden">
+            <img src={mechatGif.url} alt="Demonstração de uma conversa no MeChat" className="w-full h-auto block" />
+          </div>
           <IntegrationDiagram />
         </div>
       </div>
@@ -632,7 +795,7 @@ function Channels() {
           <span className="eyebrow">Multicanal</span>
           <h2 className="mt-4 text-3xl md:text-5xl font-bold">WhatsApp + Instagram, no mesmo lugar.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Receba mensagens do Instagram Direct e atenda na mesma caixa, com histórico unificado por cliente.
+            Receba mensagens do Instagram Direct e atenda pelo mesmo lugar.
           </p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-8">
@@ -643,21 +806,21 @@ function Channels() {
             Defina o tipo de conexão que melhor atende ao seu negócio.
           </p>
           <div className="mt-6 grid sm:grid-cols-2 gap-4">
-            <div className="rounded-xl border-2 border-brand bg-brand/5 p-5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-brand-deep">Recomendada</span>
-              <p className="mt-2 font-semibold flex items-center gap-2">
+            <div className="rounded-xl border border-border bg-background p-5">
+              <p className="font-semibold flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-brand" /> API Oficial
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">Conta verificada, alta entregabilidade e selo verde.</p>
             </div>
             <div className="rounded-xl border border-border bg-background p-5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Flexível</span>
-              <p className="mt-2 font-semibold flex items-center gap-2">
+              <p className="font-semibold flex items-center gap-2">
                 <PhoneCall className="h-4 w-4 text-foreground" /> API Não Oficial
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">Utilize um número já existente sem migração.</p>
             </div>
           </div>
+          <p className="mt-4 text-xs text-muted-foreground italic flex items-start gap-1.5">
+            <Info className="h-3 w-3 mt-0.5 shrink-0" />
+            Em caso de dúvidas sobre qual tipo de conexão escolher, nossa equipe pode orientar sobre as diferenças entre as duas opções.
+          </p>
         </div>
       </div>
     </section>
@@ -735,89 +898,81 @@ function ForWho() {
 /* ------------------------------ PLANS ------------------------------ */
 
 function Plans() {
-  const plans = [
-    {
-      name: "Essencial",
-      desc: "Para times pequenos começando no WhatsApp profissional.",
-      features: ["1 canal WhatsApp", "Até 3 atendentes", "Histórico completo", "Relatórios básicos"],
-    },
-    {
-      name: "Profissional",
-      desc: "Para operações com volume e processo comercial estruturado.",
-      features: [
-        "Múltiplos canais",
-        "Usuários ilimitados*",
-        "Integração MeEventos",
-        "Funil de vendas e propostas",
-        "Automação e fluxos",
-      ],
-      highlight: true,
-    },
-    {
-      name: "Enterprise",
-      desc: "Para empresas que precisam de IA e alta escala.",
-      features: [
-        "Tudo do Profissional",
-        "Assistente de IA",
-        "API Oficial WhatsApp",
-        "Instagram integrado",
-        "SLA dedicado",
-      ],
-    },
+  const features = [
+    "1 canal (número)",
+    "2 usuários",
+    "Integração MeEventos",
+    "Funil de Vendas",
+    "Propostas",
+  ];
+  const addons = [
+    "Canais adicionais",
+    "Usuários adicionais",
+    "Assistente de IA",
   ];
   return (
     <section id="planos" className="py-24">
       <div className="container-page">
         <div className="max-w-2xl">
           <span className="eyebrow">Planos</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Estrutura sob medida para o seu negócio.</h2>
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Um plano padrão. Sob medida pra você.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Combinamos canais, usuários e IA conforme sua operação. Sem fidelidade.
+            Simples e direto. Comece com o essencial e adicione o que precisar conforme sua operação cresce.
           </p>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-3 gap-5">
-          {plans.map((p) => (
-            <div
-              key={p.name}
-              className={`rounded-2xl p-7 border ${
-                p.highlight
-                  ? "bg-foreground text-background border-foreground shadow-2xl relative"
-                  : "bg-card border-border"
-              }`}
+        <div className="mt-12 grid md:grid-cols-2 gap-6 max-w-4xl">
+          {/* Plan card */}
+          <div className="relative rounded-2xl p-8 bg-foreground text-background border border-foreground shadow-2xl">
+            <span className="absolute -top-3 left-8 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">
+              Plano padrão
+            </span>
+            <h3 className="text-xl font-semibold">MeChat</h3>
+            <p className="mt-4 flex items-baseline gap-1">
+              <span className="font-display text-5xl font-bold">R$89,90</span>
+              <span className="text-sm text-background/70">/mês</span>
+            </p>
+            <p className="mt-2 text-sm text-background/70">
+              Tudo o que você precisa para começar a centralizar seu atendimento.
+            </p>
+            <ul className="mt-6 space-y-2.5">
+              {features.map((f) => (
+                <li key={f} className="flex items-start gap-2 text-sm">
+                  <Check className="h-4 w-4 mt-0.5 shrink-0 text-brand-soft" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#demo"
+              className="mt-8 inline-flex w-full justify-center items-center gap-2 rounded-full px-5 py-3 font-semibold text-sm bg-brand text-white hover:bg-brand-deep transition-colors"
             >
-              {p.highlight && (
-                <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">
-                  Mais escolhido
-                </span>
-              )}
-              <h3 className="text-xl font-semibold">{p.name}</h3>
-              <p className={`mt-2 text-sm ${p.highlight ? "text-background/70" : "text-muted-foreground"}`}>
-                {p.desc}
-              </p>
-              <ul className="mt-6 space-y-2.5">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm">
-                    <Check className={`h-4 w-4 mt-0.5 shrink-0 ${p.highlight ? "text-brand-soft" : "text-brand"}`} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#demo"
-                className={`mt-7 inline-flex w-full justify-center items-center gap-2 rounded-full px-5 py-2.5 font-semibold text-sm ${
-                  p.highlight ? "bg-brand text-white hover:bg-brand-deep" : "border border-border hover:bg-muted"
-                } transition-colors`}
-              >
-                Solicitar proposta <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          ))}
+              Solicitar demonstração <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          {/* Add-ons card */}
+          <div className="rounded-2xl p-8 bg-card border border-border">
+            <span className="inline-flex px-3 py-1 rounded-full bg-brand/10 text-brand-deep text-[10px] font-bold uppercase tracking-wider">
+              Personalize
+            </span>
+            <h3 className="mt-3 text-xl font-semibold">Adicionais opcionais</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Precisa de mais? Personalize seu plano com adicionais conforme sua operação.
+            </p>
+            <ul className="mt-6 space-y-2.5">
+              {addons.map((a) => (
+                <li key={a} className="flex items-start gap-2 text-sm">
+                  <Plus className="h-4 w-4 mt-0.5 shrink-0 text-brand" />
+                  {a}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-xs text-muted-foreground italic">
+              Fale com nosso time para personalizar o plano de acordo com sua necessidade.
+            </p>
+          </div>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">
-          *Condições comerciais variam conforme volume, canais e necessidade de assistente de IA. Fale com nosso time
-          para um orçamento personalizado.
-        </p>
       </div>
     </section>
   );
@@ -829,20 +984,23 @@ function FAQ() {
   const faqs = [
     {
       q: "Preciso trocar meu número?",
-      a: "Não necessariamente. Existem opções para utilizar números já existentes, conforme a modalidade contratada.",
+      a: "Não. Você pode utilizar o número que já usa atualmente no WhatsApp, sem precisar trocar de linha ou informar um novo contato aos seus clientes.",
     },
-    { q: "Posso utilizar mais de um número?", a: "Sim." },
+    {
+      q: "Posso utilizar mais de um número?",
+      a: "Sim. O MeChat permite conectar mais de um número, possibilitando a organização dos atendimentos por equipe, unidade, setor ou operação.",
+    },
     {
       q: "Posso ter vários atendentes?",
-      a: "Sim. Diversos usuários podem atuar simultaneamente no mesmo ambiente.",
+      a: "Sim. É possível cadastrar múltiplos atendentes para que sua equipe trabalhe de forma colaborativa em um único ambiente.",
     },
     {
       q: "Consigo acompanhar minha equipe?",
-      a: "Sim. Além de acompanhar cada conversa, é possível verificar relatórios e métricas de desempenho.",
+      a: "Sim. O MeChat oferece recursos para acompanhar os atendimentos, monitorar conversas, visualizar métricas e ter mais controle sobre a operação comercial e de atendimento.",
     },
     {
       q: "Posso testar antes de contratar?",
-      a: "O MeChat exige configuração personalizada, então não há período de teste. Mas realizamos uma demonstração completa para que você conheça todos os recursos.",
+      a: "Como o MeChat exige uma configuração personalizada para cada operação, não disponibilizamos período de teste. Em contrapartida, oferecemos uma demonstração completa da plataforma, apresentando todos os recursos e fluxos disponíveis. Assim, você pode avaliar as funcionalidades, esclarecer suas dúvidas e entender como o MeChat se adapta às necessidades da sua empresa antes de contratar.",
     },
     {
       q: "Possui fidelidade?",
@@ -898,18 +1056,12 @@ function CTA() {
         <p className="mt-5 text-lg text-white/90">
           Veja na prática como centralizar conversas, organizar oportunidades e vender mais — sem sair do WhatsApp.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex justify-center">
           <a
             href="#"
             className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-7 py-3.5 font-semibold hover:bg-foreground/90 transition-colors"
           >
             Agendar demonstração <ArrowRight className="h-4 w-4" />
-          </a>
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10 transition-colors"
-          >
-            Falar com vendas
           </a>
         </div>
       </div>
@@ -924,11 +1076,8 @@ function Footer() {
     <footer className="bg-foreground text-background/70 py-12">
       <div className="container-page grid md:grid-cols-3 gap-8">
         <div>
-          <div className="flex items-center gap-2 text-background font-display font-bold text-lg">
-            <Logo />
-            MeChat
-          </div>
-          <p className="mt-3 text-sm">
+          <img src={mechatLogo.url} alt="MeChat by meeventos" className="h-9 w-auto brightness-0 invert" />
+          <p className="mt-4 text-sm">
             Atendimento, vendas e gestão em uma única plataforma. Integrado à MeEventos.
           </p>
         </div>
