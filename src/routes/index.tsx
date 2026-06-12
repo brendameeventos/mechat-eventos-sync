@@ -820,6 +820,17 @@ function Channels() {
             <Info className="h-3 w-3 mt-0.5 shrink-0" />
             Em caso de dúvidas sobre qual tipo de conexão escolher, nossa equipe pode orientar sobre as diferenças entre as duas opções.
           </p>
+          <div className="mt-6 rounded-xl border border-border bg-background p-5 flex flex-col sm:flex-row items-center gap-5">
+            <img
+              src={metaPartnerBadge.url}
+              alt="Meta Business Partner"
+              className="h-20 w-auto shrink-0"
+            />
+            <p className="text-sm text-muted-foreground text-center sm:text-left">
+              A <span className="font-semibold text-foreground">MeEventos</span> é parceira oficial da Meta por meio do programa{" "}
+              <span className="font-semibold text-foreground">Meta Business Partner</span>, reforçando nosso compromisso em oferecer soluções alinhadas às melhores práticas e tecnologias do ecossistema Meta.
+            </p>
+          </div>
         </div>
       </div>
     </section>
