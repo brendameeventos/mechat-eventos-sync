@@ -461,15 +461,15 @@ function Donut({ percent }: { percent: number }) {
 /* ------------------------------ CHALLENGES ------------------------------ */
 
 function Challenges() {
-  const items = [
-    "Muitas mensagens chegando ao mesmo tempo",
-    "Conversas perdidas ou esquecidas",
-    "Dependência de um único atendente",
-    "Falta de histórico dos atendimentos",
-    "Dificuldade para acompanhar negociações",
-    "Tempo de resposta elevado",
-    "Informações espalhadas em diferentes sistemas",
-    "Perda de oportunidades comerciais",
+  const items: { title: string; Anim: () => JSX.Element }[] = [
+    { title: "Muitas mensagens chegando ao mesmo tempo", Anim: ManyMessages },
+    { title: "Conversas perdidas ou esquecidas", Anim: LostConversations },
+    { title: "Dependência de um único atendente", Anim: SingleAgent },
+    { title: "Falta de histórico dos atendimentos", Anim: NoHistory },
+    { title: "Dificuldade para acompanhar negociações", Anim: PipelineMess },
+    { title: "Tempo de resposta elevado", Anim: SlowClock },
+    { title: "Informações espalhadas em diferentes sistemas", Anim: ScatteredData },
+    { title: "Perda de oportunidades comerciais", Anim: LostOpportunities },
   ];
   return (
     <section className="py-24">
@@ -483,14 +483,17 @@ function Challenges() {
             Se a sua empresa enfrenta alguma destas situações no dia a dia, o MeChat é pra você.
           </p>
         </div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {items.map((t) => (
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {items.map(({ title, Anim }) => (
             <div
-              key={t}
-              className="rounded-xl border border-border p-4 text-sm font-medium flex items-start gap-2 bg-card"
+              key={title}
+              className="group rounded-2xl border border-border bg-card p-3 flex flex-col gap-3 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 transition-all"
             >
-              <span className="mt-1 h-1.5 w-1.5 rounded-full bg-destructive shrink-0" />
-              {t}
+              <Anim />
+              <div className="flex items-start gap-2 px-1 pb-1">
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-destructive shrink-0" />
+                <p className="text-sm font-medium leading-snug">{title}</p>
+              </div>
             </div>
           ))}
         </div>
