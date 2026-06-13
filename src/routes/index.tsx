@@ -466,7 +466,7 @@ function Donut({ percent }: { percent: number }) {
 /* ------------------------------ CHALLENGES ------------------------------ */
 
 function Challenges() {
-  const items: { title: string; Anim: () => JSX.Element }[] = [
+  const items: { title: string; Anim: () => ReactElement }[] = [
     { title: "Muitas mensagens chegando ao mesmo tempo", Anim: ManyMessages },
     { title: "Conversas perdidas ou esquecidas", Anim: LostConversations },
     { title: "Dependência de um único atendente", Anim: SingleAgent },
