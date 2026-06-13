@@ -154,7 +154,7 @@ function InboxMockup() {
     <div className="relative rounded-2xl border border-border bg-card shadow-2xl shadow-brand/10 overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-brand text-white">
         <img src={mechatLogo.url} alt="" className="h-4 w-auto brightness-0 invert" />
-        <span className="text-xs font-medium">MeChat — Mensagens</span>
+        <span className="text-xs font-medium">MeChat · Mensagens</span>
       </div>
       <div className="grid grid-cols-12 min-h-[460px]">
         {/* Sidebar */}
