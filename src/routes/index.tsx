@@ -1121,7 +1121,7 @@ function CTA() {
             Agendar demonstração <ArrowRight className="h-4 w-4" />
           </motion.a>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
