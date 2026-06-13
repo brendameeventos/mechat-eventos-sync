@@ -1117,7 +1117,10 @@ function CTA() {
             "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)",
           backgroundSize: "48px 48px, 64px 64px",
         }} />
-      <div className="container-page relative text-center max-w-3xl">
+      <BrandWatermark />
+      <BrandBubble className="absolute top-10 left-10 opacity-30 hidden md:block" size={72} />
+      <BrandBubble className="absolute bottom-10 right-10 opacity-30 hidden md:block" size={56} delay={0.3} />
+      <Reveal className="container-page relative text-center max-w-3xl">
         <h2 className="text-4xl md:text-6xl font-bold leading-tight">
           Solicite uma demonstração do MeChat.
         </h2>
@@ -1125,14 +1128,16 @@ function CTA() {
           Veja na prática como centralizar conversas, organizar oportunidades e vender mais, sem sair do WhatsApp.
         </p>
         <div className="mt-8 flex justify-center">
-          <a
+          <motion.a
             href="#"
             className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-7 py-3.5 font-semibold hover:bg-foreground/90 transition-colors"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.98 }}
           >
             Agendar demonstração <ArrowRight className="h-4 w-4" />
-          </a>
+          </motion.a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
