@@ -340,7 +340,7 @@ function SocialProof() {
         <div className="max-w-2xl">
           <span className="eyebrow">Por que responder rápido importa</span>
           <h2 className="mt-3 text-2xl md:text-3xl font-bold leading-tight">
-            O comportamento do consumidor já mudou — e quem responde primeiro vende mais.
+            O comportamento do consumidor já mudou. Quem responde primeiro vende mais.
           </h2>
         </div>
 
