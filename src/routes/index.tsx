@@ -869,40 +869,8 @@ function Results() {
   );
 }
 
-/* ------------------------------ FOR WHO ------------------------------ */
+/* ForWho section removed (redundante com "O problema") */
 
-function ForWho() {
-  const items = [
-    "Recebem muitos contatos pelo WhatsApp",
-    "Trabalham com equipes de atendimento",
-    "Possuem processos comerciais estruturados",
-    "Enviam propostas e orçamentos",
-    "Precisam acompanhar negociações",
-    "Desejam integrar atendimento e vendas",
-  ];
-  return (
-    <section className="py-24 bg-foreground text-background">
-      <div className="container-page grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span className="eyebrow text-brand-soft">Para quem é</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">
-            Para empresas que tratam atendimento como motor de vendas.
-          </h2>
-        </div>
-        <ul className="space-y-3">
-          {items.map((t) => (
-            <li key={t} className="flex items-start gap-3 text-lg">
-              <span className="mt-1 h-6 w-6 rounded-md bg-brand text-white grid place-items-center shrink-0">
-                <Check className="h-3.5 w-3.5" />
-              </span>
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------ PLANS ------------------------------ */
 
