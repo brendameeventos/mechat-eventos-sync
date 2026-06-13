@@ -37,7 +37,7 @@ import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MeChat — Atendimento, vendas e gestão em uma única plataforma" },
+      { title: "MeChat · Atendimento, vendas e gestão em uma única plataforma" },
       {
         name: "description",
         content:
