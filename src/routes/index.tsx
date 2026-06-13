@@ -466,7 +466,7 @@ function Challenges() {
         <div className="max-w-2xl">
           <span className="eyebrow">O problema</span>
           <h2 className="mt-4 text-3xl md:text-5xl font-bold">
-            O WhatsApp é o canal principal — mas raramente é organizado o suficiente.
+            O WhatsApp é o canal principal, mas raramente é organizado o suficiente.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Se a sua empresa enfrenta alguma destas situações no dia a dia, o MeChat é pra você.
