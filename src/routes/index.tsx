@@ -34,7 +34,6 @@ import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
-import { Reveal, RevealStagger, RevealItem } from "@/components/Reveal";
 import { BrandOrbs, BrandBubble, BrandWatermark } from "@/components/BrandShapes";
 
 export const Route = createFileRoute("/")({
