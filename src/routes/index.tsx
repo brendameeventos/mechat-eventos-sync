@@ -1104,7 +1104,7 @@ function CTA() {
       <BrandWatermark />
       <BrandBubble className="absolute top-10 left-10 opacity-30 hidden md:block" size={72} />
       <BrandBubble className="absolute bottom-10 right-10 opacity-30 hidden md:block" size={56} delay={0.3} />
-      <Reveal className="container-page relative text-center max-w-3xl">
+      <div className="container-page relative text-center max-w-3xl">
         <h2 className="text-4xl md:text-6xl font-bold leading-tight">
           Solicite uma demonstração do MeChat.
         </h2>
