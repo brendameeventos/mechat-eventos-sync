@@ -35,6 +35,11 @@ import mechatLogo from "@/assets/mechat-logo.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
 import { BrandOrbs, BrandBubble, BrandWatermark } from "@/components/BrandShapes";
+import {
+  ManyMessages, LostConversations, SingleAgent, NoHistory,
+  PipelineMess, SlowClock, ScatteredData, LostOpportunities,
+} from "@/components/ChallengeAnimations";
+import type { ReactElement } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
