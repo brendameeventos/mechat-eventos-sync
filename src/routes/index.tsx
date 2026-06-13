@@ -37,7 +37,7 @@ import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MeChat — Atendimento, vendas e gestão em uma única plataforma" },
+      { title: "MeChat · Atendimento, vendas e gestão em uma única plataforma" },
       {
         name: "description",
         content:
@@ -62,7 +62,6 @@ function LandingPage() {
         <Automation />
         <Channels />
         <Results />
-        <ForWho />
         <Plans />
         <FAQ />
         <CTA />
@@ -155,7 +154,7 @@ function InboxMockup() {
     <div className="relative rounded-2xl border border-border bg-card shadow-2xl shadow-brand/10 overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-brand text-white">
         <img src={mechatLogo.url} alt="" className="h-4 w-auto brightness-0 invert" />
-        <span className="text-xs font-medium">MeChat — Mensagens</span>
+        <span className="text-xs font-medium">MeChat · Mensagens</span>
       </div>
       <div className="grid grid-cols-12 min-h-[460px]">
         {/* Sidebar */}
@@ -341,7 +340,7 @@ function SocialProof() {
         <div className="max-w-2xl">
           <span className="eyebrow">Por que responder rápido importa</span>
           <h2 className="mt-3 text-2xl md:text-3xl font-bold leading-tight">
-            O comportamento do consumidor já mudou — e quem responde primeiro vende mais.
+            O comportamento do consumidor já mudou. Quem responde primeiro vende mais.
           </h2>
         </div>
 
@@ -467,7 +466,7 @@ function Challenges() {
         <div className="max-w-2xl">
           <span className="eyebrow">O problema</span>
           <h2 className="mt-4 text-3xl md:text-5xl font-bold">
-            O WhatsApp é o canal principal — mas raramente é organizado o suficiente.
+            O WhatsApp é o canal principal, mas raramente é organizado o suficiente.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Se a sua empresa enfrenta alguma destas situações no dia a dia, o MeChat é pra você.
@@ -550,7 +549,7 @@ function FeatureGrid() {
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Enquanto outras plataformas apenas organizam conversas, o MeChat conecta atendimento, vendas e gestão
-            no mesmo ambiente — sem sair da conversa.
+            no mesmo ambiente, sem sair da conversa.
           </p>
         </div>
 
@@ -648,7 +647,7 @@ function Integration() {
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
             Outras plataformas exigem alternar entre janelas, planilhas e CRMs. O MeChat consulta agenda,
-            cria propostas e move oportunidades no MeEventos — durante a conversa.
+            cria propostas e move oportunidades no MeEventos durante a conversa.
           </p>
 
           <div className="mt-8 space-y-4">
@@ -870,40 +869,8 @@ function Results() {
   );
 }
 
-/* ------------------------------ FOR WHO ------------------------------ */
+/* ForWho section removed (redundante com "O problema") */
 
-function ForWho() {
-  const items = [
-    "Recebem muitos contatos pelo WhatsApp",
-    "Trabalham com equipes de atendimento",
-    "Possuem processos comerciais estruturados",
-    "Enviam propostas e orçamentos",
-    "Precisam acompanhar negociações",
-    "Desejam integrar atendimento e vendas",
-  ];
-  return (
-    <section className="py-24 bg-foreground text-background">
-      <div className="container-page grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span className="eyebrow text-brand-soft">Para quem é</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">
-            Para empresas que tratam atendimento como motor de vendas.
-          </h2>
-        </div>
-        <ul className="space-y-3">
-          {items.map((t) => (
-            <li key={t} className="flex items-start gap-3 text-lg">
-              <span className="mt-1 h-6 w-6 rounded-md bg-brand text-white grid place-items-center shrink-0">
-                <Check className="h-3.5 w-3.5" />
-              </span>
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------ PLANS ------------------------------ */
 
@@ -925,25 +892,28 @@ function Plans() {
       <div className="container-page">
         <div className="max-w-2xl">
           <span className="eyebrow">Planos</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Um plano padrão. Sob medida pra você.</h2>
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Escolha o plano ideal para sua operação.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Simples e direto. Comece com o essencial e adicione o que precisar conforme sua operação cresce.
+            O MeChat acompanha o plano que você já utiliza na MeEventos. Comece com o essencial e adicione o que precisar conforme sua operação cresce.
           </p>
         </div>
 
         <div className="mt-12 grid md:grid-cols-2 gap-6 max-w-4xl">
-          {/* Plan card */}
+          {/* Plano padrão · Enterprise */}
           <div className="relative rounded-2xl p-8 bg-foreground text-background border border-foreground shadow-2xl">
             <span className="absolute -top-3 left-8 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">
               Plano padrão
             </span>
             <h3 className="text-xl font-semibold">MeChat</h3>
+            <p className="mt-1 text-xs text-brand-soft font-semibold uppercase tracking-wider">
+              Para clientes do plano Enterprise
+            </p>
             <p className="mt-4 flex items-baseline gap-1">
               <span className="font-display text-5xl font-bold">R$89,90</span>
               <span className="text-sm text-background/70">/mês</span>
             </p>
             <p className="mt-2 text-sm text-background/70">
-              Tudo o que você precisa para começar a centralizar seu atendimento.
+              Disponível para clientes que possuem o plano <span className="font-semibold text-background">Enterprise</span> do sistema MeEventos.
             </p>
             <ul className="mt-6 space-y-2.5">
               {features.map((f) => (
@@ -961,16 +931,49 @@ function Plans() {
             </a>
           </div>
 
-          {/* Add-ons card */}
-          <div className="rounded-2xl p-8 bg-card border border-border">
-            <span className="inline-flex px-3 py-1 rounded-full bg-brand/10 text-brand-deep text-[10px] font-bold uppercase tracking-wider">
-              Personalize
+          {/* Plano Experts · incluso */}
+          <div className="relative rounded-2xl p-8 bg-card border-2 border-brand shadow-xl">
+            <span className="absolute -top-3 left-8 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">
+              Incluso · Experts
             </span>
-            <h3 className="mt-3 text-xl font-semibold">Adicionais opcionais</h3>
+            <h3 className="text-xl font-semibold">MeChat</h3>
+            <p className="mt-1 text-xs text-brand-deep font-semibold uppercase tracking-wider">
+              Para clientes do plano Experts
+            </p>
+            <p className="mt-4 flex items-baseline gap-1">
+              <span className="font-display text-5xl font-bold text-brand">R$0,00</span>
+              <span className="text-sm text-muted-foreground">/mês</span>
+            </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Precisa de mais? Personalize seu plano com adicionais conforme sua operação.
+              O MeChat já está <span className="font-semibold text-foreground">incluso</span> no plano <span className="font-semibold text-foreground">Experts</span> da MeEventos, sem custo adicional.
             </p>
             <ul className="mt-6 space-y-2.5">
+              {features.map((f) => (
+                <li key={f} className="flex items-start gap-2 text-sm">
+                  <Check className="h-4 w-4 mt-0.5 shrink-0 text-brand" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#demo"
+              className="mt-8 inline-flex w-full justify-center items-center gap-2 rounded-full px-5 py-3 font-semibold text-sm bg-foreground text-background hover:bg-foreground/90 transition-colors"
+            >
+              Solicitar demonstração <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Adicionais opcionais */}
+        <div className="mt-8 max-w-4xl rounded-2xl p-6 bg-muted/40 border border-border">
+          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+            <div className="md:w-1/3">
+              <span className="inline-flex px-3 py-1 rounded-full bg-brand/10 text-brand-deep text-[10px] font-bold uppercase tracking-wider">
+                Personalize
+              </span>
+              <h3 className="mt-2 text-lg font-semibold">Adicionais opcionais</h3>
+            </div>
+            <ul className="md:w-2/3 grid sm:grid-cols-3 gap-3">
               {addons.map((a) => (
                 <li key={a} className="flex items-start gap-2 text-sm">
                   <Plus className="h-4 w-4 mt-0.5 shrink-0 text-brand" />
@@ -978,10 +981,10 @@ function Plans() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-xs text-muted-foreground italic">
-              Fale com nosso time para personalizar o plano de acordo com sua necessidade.
-            </p>
           </div>
+          <p className="mt-4 text-xs text-muted-foreground italic">
+            Fale com nosso time para personalizar o plano de acordo com sua necessidade.
+          </p>
         </div>
       </div>
     </section>
@@ -1064,7 +1067,7 @@ function CTA() {
           Solicite uma demonstração do MeChat.
         </h2>
         <p className="mt-5 text-lg text-white/90">
-          Veja na prática como centralizar conversas, organizar oportunidades e vender mais — sem sair do WhatsApp.
+          Veja na prática como centralizar conversas, organizar oportunidades e vender mais, sem sair do WhatsApp.
         </p>
         <div className="mt-8 flex justify-center">
           <a
