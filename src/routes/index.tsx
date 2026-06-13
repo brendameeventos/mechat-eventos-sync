@@ -62,7 +62,6 @@ function LandingPage() {
         <Automation />
         <Channels />
         <Results />
-        <ForWho />
         <Plans />
         <FAQ />
         <CTA />
