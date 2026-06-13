@@ -647,7 +647,7 @@ function Integration() {
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
             Outras plataformas exigem alternar entre janelas, planilhas e CRMs. O MeChat consulta agenda,
-            cria propostas e move oportunidades no MeEventos — durante a conversa.
+            cria propostas e move oportunidades no MeEventos durante a conversa.
           </p>
 
           <div className="mt-8 space-y-4">
