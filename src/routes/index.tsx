@@ -549,7 +549,7 @@ function FeatureGrid() {
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Enquanto outras plataformas apenas organizam conversas, o MeChat conecta atendimento, vendas e gestão
-            no mesmo ambiente — sem sair da conversa.
+            no mesmo ambiente, sem sair da conversa.
           </p>
         </div>
 
