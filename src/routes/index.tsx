@@ -366,9 +366,9 @@ function SocialProof() {
       <div className="container-page py-16">
         <div className="max-w-2xl">
           <span className="eyebrow">Por que responder rápido importa</span>
-          <h2 className="mt-3 text-2xl md:text-3xl font-bold leading-tight">
+          <motion.h2 className="mt-3 text-2xl md:text-3xl font-bold leading-tight" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
             O comportamento do consumidor já mudou. Quem responde primeiro vende mais.
-          </h2>
+          </motion.h2>
         </div>
 
         <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -492,9 +492,9 @@ function Challenges() {
       <div className="container-page">
         <div className="max-w-2xl">
           <span className="eyebrow">O problema</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
             O WhatsApp é o canal principal, mas raramente é organizado o suficiente.
-          </h2>
+          </motion.h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Se a sua empresa enfrenta alguma destas situações no dia a dia, o MeChat é pra você.
           </p>
@@ -534,7 +534,7 @@ function ComparisonTable() {
       <div className="container-page relative">
         <div className="max-w-2xl">
           <span className="eyebrow text-brand-soft">A solução</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Como o MeChat resolve.</h2>
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>Como o MeChat resolve.</motion.h2>
         </div>
 
         <div className="mt-12 rounded-2xl border border-white/10 overflow-hidden">
@@ -571,9 +571,9 @@ function FeatureGrid() {
       <div className="container-page">
         <div className="max-w-2xl">
           <span className="eyebrow">Recursos</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
             Muito mais que um WhatsApp compartilhado.
-          </h2>
+          </motion.h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Enquanto outras plataformas apenas organizam conversas, o MeChat conecta atendimento, vendas e gestão
             no mesmo ambiente, sem sair da conversa.
@@ -669,9 +669,9 @@ function Integration() {
       <div className="container-page relative grid lg:grid-cols-2 gap-16 items-center">
         <div>
           <span className="eyebrow">O grande diferencial</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold leading-tight">
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold leading-tight" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
             Conectado <span className="text-brand">nativamente</span> ao sistema que você já usa.
-          </h2>
+          </motion.h2>
           <p className="mt-5 text-lg text-muted-foreground">
             Outras plataformas exigem alternar entre janelas, planilhas e CRMs. O MeChat consulta agenda,
             cria propostas e move oportunidades no MeEventos durante a conversa.
@@ -784,7 +784,7 @@ function Automation() {
 
         <div className="order-1 lg:order-2">
           <span className="eyebrow">Produtividade</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Automação com toque humano.</h2>
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>Automação com toque humano.</motion.h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Reduza tarefas repetitivas sem perder a personalização. A IA do MeChat trabalha em conjunto com sua equipe.
           </p>
@@ -818,7 +818,7 @@ function Channels() {
       <div className="container-page grid lg:grid-cols-2 gap-12">
         <div>
           <span className="eyebrow">Multicanal</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">WhatsApp + Instagram, no mesmo lugar.</h2>
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>WhatsApp + Instagram, no mesmo lugar.</motion.h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Integre WhatsApp e Instagram Direct em uma única central de atendimento. Facilite a gestão das conversas, mantenha o histórico de cada cliente sempre acessível e proporcione uma experiência de atendimento mais ágil, organizada e profissional para sua equipe e seus clientes.
           </p>
@@ -880,9 +880,9 @@ function Results() {
     <section className="py-24">
       <div className="container-page text-center">
         <span className="eyebrow">Resultados</span>
-        <h2 className="mt-4 text-3xl md:text-5xl font-bold max-w-2xl mx-auto">
+        <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold max-w-2xl mx-auto" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
           O que muda na sua operação a partir do dia um.
-        </h2>
+        </motion.h2>
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
           {items.map((i) => (
             <div key={i.t} className="rounded-xl border border-border p-6 bg-card text-left">
@@ -912,9 +912,9 @@ function ForWho() {
       <div className="container-page grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <span className="eyebrow text-brand-soft">Para quem é</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
             Para empresas que tratam atendimento como motor de vendas.
-          </h2>
+          </motion.h2>
         </div>
         <ul className="space-y-3">
           {items.map((t) => (
@@ -951,7 +951,7 @@ function Plans() {
       <div className="container-page">
         <div className="max-w-2xl">
           <span className="eyebrow">Planos</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Escolha o plano ideal para sua operação.</h2>
+          <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>Escolha o plano ideal para sua operação.</motion.h2>
           <p className="mt-4 text-lg text-muted-foreground">
             O MeChat acompanha o plano que você já utiliza na MeEventos. Comece com o essencial e adicione o que precisar conforme sua operação cresce.
           </p>
@@ -1079,7 +1079,7 @@ function FAQ() {
     <section id="faq" className="py-24 bg-muted/30 border-y border-border">
       <div className="container-page max-w-3xl">
         <span className="eyebrow">FAQ</span>
-        <h2 className="mt-4 text-3xl md:text-5xl font-bold">Perguntas frequentes</h2>
+        <motion.h2 className="mt-4 text-3xl md:text-5xl font-bold" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>Perguntas frequentes</motion.h2>
         <div className="mt-10 space-y-3">
           {faqs.map((f, i) => (
             <FAQItem key={i} q={f.q} a={f.a} />
@@ -1121,9 +1121,9 @@ function CTA() {
       <BrandBubble className="absolute top-10 left-10 opacity-30 hidden md:block" size={72} />
       <BrandBubble className="absolute bottom-10 right-10 opacity-30 hidden md:block" size={56} delay={0.3} />
       <Reveal className="container-page relative text-center max-w-3xl">
-        <h2 className="text-4xl md:text-6xl font-bold leading-tight">
+        <motion.h2 className="text-4xl md:text-6xl font-bold leading-tight" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
           Solicite uma demonstração do MeChat.
-        </h2>
+        </motion.h2>
         <p className="mt-5 text-lg text-white/90">
           Veja na prática como centralizar conversas, organizar oportunidades e vender mais, sem sair do WhatsApp.
         </p>
