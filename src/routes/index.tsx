@@ -1063,7 +1063,7 @@ function CTA() {
           Solicite uma demonstração do MeChat.
         </h2>
         <p className="mt-5 text-lg text-white/90">
-          Veja na prática como centralizar conversas, organizar oportunidades e vender mais — sem sair do WhatsApp.
+          Veja na prática como centralizar conversas, organizar oportunidades e vender mais, sem sair do WhatsApp.
         </p>
         <div className="mt-8 flex justify-center">
           <a
