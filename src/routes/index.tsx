@@ -892,25 +892,28 @@ function Plans() {
       <div className="container-page">
         <div className="max-w-2xl">
           <span className="eyebrow">Planos</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Um plano padrão. Sob medida pra você.</h2>
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold">Escolha o plano ideal para sua operação.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Simples e direto. Comece com o essencial e adicione o que precisar conforme sua operação cresce.
+            O MeChat acompanha o plano que você já utiliza na MeEventos. Comece com o essencial e adicione o que precisar conforme sua operação cresce.
           </p>
         </div>
 
         <div className="mt-12 grid md:grid-cols-2 gap-6 max-w-4xl">
-          {/* Plan card */}
+          {/* Plano padrão · Enterprise */}
           <div className="relative rounded-2xl p-8 bg-foreground text-background border border-foreground shadow-2xl">
             <span className="absolute -top-3 left-8 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">
               Plano padrão
             </span>
             <h3 className="text-xl font-semibold">MeChat</h3>
+            <p className="mt-1 text-xs text-brand-soft font-semibold uppercase tracking-wider">
+              Para clientes do plano Enterprise
+            </p>
             <p className="mt-4 flex items-baseline gap-1">
               <span className="font-display text-5xl font-bold">R$89,90</span>
               <span className="text-sm text-background/70">/mês</span>
             </p>
             <p className="mt-2 text-sm text-background/70">
-              Tudo o que você precisa para começar a centralizar seu atendimento.
+              Disponível para clientes que possuem o plano <span className="font-semibold text-background">Enterprise</span> do sistema MeEventos.
             </p>
             <ul className="mt-6 space-y-2.5">
               {features.map((f) => (
@@ -928,16 +931,49 @@ function Plans() {
             </a>
           </div>
 
-          {/* Add-ons card */}
-          <div className="rounded-2xl p-8 bg-card border border-border">
-            <span className="inline-flex px-3 py-1 rounded-full bg-brand/10 text-brand-deep text-[10px] font-bold uppercase tracking-wider">
-              Personalize
+          {/* Plano Experts · incluso */}
+          <div className="relative rounded-2xl p-8 bg-card border-2 border-brand shadow-xl">
+            <span className="absolute -top-3 left-8 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">
+              Incluso · Experts
             </span>
-            <h3 className="mt-3 text-xl font-semibold">Adicionais opcionais</h3>
+            <h3 className="text-xl font-semibold">MeChat</h3>
+            <p className="mt-1 text-xs text-brand-deep font-semibold uppercase tracking-wider">
+              Para clientes do plano Experts
+            </p>
+            <p className="mt-4 flex items-baseline gap-1">
+              <span className="font-display text-5xl font-bold text-brand">R$0,00</span>
+              <span className="text-sm text-muted-foreground">/mês</span>
+            </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Precisa de mais? Personalize seu plano com adicionais conforme sua operação.
+              O MeChat já está <span className="font-semibold text-foreground">incluso</span> no plano <span className="font-semibold text-foreground">Experts</span> da MeEventos, sem custo adicional.
             </p>
             <ul className="mt-6 space-y-2.5">
+              {features.map((f) => (
+                <li key={f} className="flex items-start gap-2 text-sm">
+                  <Check className="h-4 w-4 mt-0.5 shrink-0 text-brand" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#demo"
+              className="mt-8 inline-flex w-full justify-center items-center gap-2 rounded-full px-5 py-3 font-semibold text-sm bg-foreground text-background hover:bg-foreground/90 transition-colors"
+            >
+              Solicitar demonstração <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Adicionais opcionais */}
+        <div className="mt-8 max-w-4xl rounded-2xl p-6 bg-muted/40 border border-border">
+          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+            <div className="md:w-1/3">
+              <span className="inline-flex px-3 py-1 rounded-full bg-brand/10 text-brand-deep text-[10px] font-bold uppercase tracking-wider">
+                Personalize
+              </span>
+              <h3 className="mt-2 text-lg font-semibold">Adicionais opcionais</h3>
+            </div>
+            <ul className="md:w-2/3 grid sm:grid-cols-3 gap-3">
               {addons.map((a) => (
                 <li key={a} className="flex items-start gap-2 text-sm">
                   <Plus className="h-4 w-4 mt-0.5 shrink-0 text-brand" />
@@ -945,10 +981,10 @@ function Plans() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-xs text-muted-foreground italic">
-              Fale com nosso time para personalizar o plano de acordo com sua necessidade.
-            </p>
           </div>
+          <p className="mt-4 text-xs text-muted-foreground italic">
+            Fale com nosso time para personalizar o plano de acordo com sua necessidade.
+          </p>
         </div>
       </div>
     </section>
