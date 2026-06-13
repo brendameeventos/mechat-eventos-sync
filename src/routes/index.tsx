@@ -931,7 +931,7 @@ function Plans() {
           </p>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-2 gap-6 max-w-4xl">
+        <div className="mt-12 grid md:grid-cols-3 gap-6 max-w-6xl">
           {/* Plano padrão · Enterprise */}
           <div className="relative rounded-2xl p-8 bg-foreground text-background border border-foreground shadow-2xl">
             <span className="absolute -top-3 left-8 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider">
@@ -995,18 +995,14 @@ function Plans() {
               Solicitar demonstração <ArrowRight className="h-4 w-4" />
             </a>
           </div>
-        </div>
 
-        {/* Adicionais opcionais */}
-        <div className="mt-8 max-w-4xl rounded-2xl p-6 bg-muted/40 border border-border">
-          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-            <div className="md:w-1/3">
-              <span className="inline-flex px-3 py-1 rounded-full bg-brand/10 text-brand-deep text-[10px] font-bold uppercase tracking-wider">
-                Personalize
-              </span>
-              <h3 className="mt-2 text-lg font-semibold">Adicionais opcionais</h3>
-            </div>
-            <ul className="md:w-2/3 grid sm:grid-cols-3 gap-3">
+          {/* Adicionais opcionais */}
+          <div className="relative rounded-2xl p-8 bg-muted/40 border border-border">
+            <span className="inline-flex px-3 py-1 rounded-full bg-brand/10 text-brand-deep text-[10px] font-bold uppercase tracking-wider">
+              Personalize
+            </span>
+            <h3 className="mt-2 text-lg font-semibold">Adicionais opcionais</h3>
+            <ul className="mt-6 space-y-3">
               {addons.map((a) => (
                 <li key={a} className="flex items-start gap-2 text-sm">
                   <Plus className="h-4 w-4 mt-0.5 shrink-0 text-brand" />
@@ -1014,10 +1010,10 @@ function Plans() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 text-xs text-muted-foreground italic">
+              Fale com nosso time para personalizar o plano de acordo com sua necessidade.
+            </p>
           </div>
-          <p className="mt-4 text-xs text-muted-foreground italic">
-            Fale com nosso time para personalizar o plano de acordo com sua necessidade.
-          </p>
         </div>
       </div>
     </section>
