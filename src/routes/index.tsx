@@ -108,38 +108,61 @@ function Hero() {
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 grid-bg pointer-events-none" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] glow-brand pointer-events-none" />
+      <BrandOrbs />
 
       <div className="container-page relative pt-16 pb-20 lg:pt-24 lg:pb-28">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div>
-            <span className="eyebrow">
-              <Sparkles className="h-3.5 w-3.5" /> Integrado à plataforma MeEventos
-            </span>
-            <h1 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
-              Transforme seu WhatsApp em uma <span className="text-brand">central de atendimento</span> e vendas
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-xl">
-              Gerencie atendimentos, acompanhe leads e elabore propostas em um só lugar. Com o MeChat,
-              tudo fica conectado de forma nativa ao sistema que já faz parte da sua operação.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#demo" className="btn-primary">
-                Solicitar demonstração <ArrowRight className="h-4 w-4" />
-              </a>
-              <a href="#recursos" className="btn-ghost">
-                Conhecer recursos
-              </a>
-            </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
-              <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Sem fidelidade</span>
-              <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Múltiplos atendentes</span>
-            </div>
-          </div>
+          <RevealStagger className="relative">
+            <BrandBubble className="absolute -top-10 -left-4 opacity-80 hidden md:block" size={44} />
+            <RevealItem>
+              <span className="eyebrow">
+                <Sparkles className="h-3.5 w-3.5" /> Integrado à plataforma MeEventos
+              </span>
+            </RevealItem>
+            <RevealItem>
+              <h1 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+                Transforme seu WhatsApp em uma <span className="text-brand">central de atendimento</span> e vendas
+              </h1>
+            </RevealItem>
+            <RevealItem>
+              <p className="mt-6 text-lg text-muted-foreground max-w-xl">
+                Gerencie atendimentos, acompanhe leads e elabore propostas em um só lugar. Com o MeChat,
+                tudo fica conectado de forma nativa ao sistema que já faz parte da sua operação.
+              </p>
+            </RevealItem>
+            <RevealItem>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#demo" className="btn-primary">
+                  Solicitar demonstração <ArrowRight className="h-4 w-4" />
+                </a>
+                <a href="#recursos" className="btn-ghost">
+                  Conhecer recursos
+                </a>
+              </div>
+            </RevealItem>
+            <RevealItem>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
+                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Sem fidelidade</span>
+                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-brand" /> Múltiplos atendentes</span>
+              </div>
+            </RevealItem>
+          </RevealStagger>
 
-          <div className="relative">
+          <motion.div
+            className="relative"
+            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-brand/25 via-transparent to-brand-soft/40 blur-2xl" />
-            <InboxMockup />
-          </div>
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <InboxMockup />
+            </motion.div>
+            <BrandBubble className="absolute -bottom-6 -right-4 drop-shadow-xl" size={64} delay={0.4} />
+          </motion.div>
         </div>
       </div>
     </section>
