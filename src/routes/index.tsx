@@ -30,16 +30,9 @@ import {
   Info,
 } from "lucide-react";
 import { useState } from "react";
-import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
-import { BrandOrbs, BrandBubble, BrandWatermark } from "@/components/BrandShapes";
-import {
-  ManyMessages, LostConversations, SingleAgent, NoHistory,
-  PipelineMess, SlowClock, ScatteredData, LostOpportunities,
-} from "@/components/ChallengeAnimations";
-import type { ReactElement } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -112,12 +105,10 @@ function Hero() {
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 grid-bg pointer-events-none" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] glow-brand pointer-events-none" />
-      <BrandOrbs />
 
       <div className="container-page relative pt-16 pb-20 lg:pt-24 lg:pb-28">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="relative">
-            <BrandBubble className="absolute -top-10 -left-4 opacity-80 hidden md:block" size={44} />
+          <div>
             <span className="eyebrow">
               <Sparkles className="h-3.5 w-3.5" /> Integrado à plataforma MeEventos
             </span>
@@ -144,13 +135,7 @@ function Hero() {
 
           <div className="relative">
             <div className="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-brand/25 via-transparent to-brand-soft/40 blur-2xl" />
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <InboxMockup />
-            </motion.div>
-            <BrandBubble className="absolute -bottom-6 -right-4 drop-shadow-xl" size={64} delay={0.4} />
+            <InboxMockup />
           </div>
         </div>
       </div>
@@ -466,15 +451,15 @@ function Donut({ percent }: { percent: number }) {
 /* ------------------------------ CHALLENGES ------------------------------ */
 
 function Challenges() {
-  const items: { title: string; Anim: () => ReactElement }[] = [
-    { title: "Muitas mensagens chegando ao mesmo tempo", Anim: ManyMessages },
-    { title: "Conversas perdidas ou esquecidas", Anim: LostConversations },
-    { title: "Dependência de um único atendente", Anim: SingleAgent },
-    { title: "Falta de histórico dos atendimentos", Anim: NoHistory },
-    { title: "Dificuldade para acompanhar negociações", Anim: PipelineMess },
-    { title: "Tempo de resposta elevado", Anim: SlowClock },
-    { title: "Informações espalhadas em diferentes sistemas", Anim: ScatteredData },
-    { title: "Perda de oportunidades comerciais", Anim: LostOpportunities },
+  const items = [
+    "Muitas mensagens chegando ao mesmo tempo",
+    "Conversas perdidas ou esquecidas",
+    "Dependência de um único atendente",
+    "Falta de histórico dos atendimentos",
+    "Dificuldade para acompanhar negociações",
+    "Tempo de resposta elevado",
+    "Informações espalhadas em diferentes sistemas",
+    "Perda de oportunidades comerciais",
   ];
   return (
     <section className="py-24">
@@ -488,17 +473,14 @@ function Challenges() {
             Se a sua empresa enfrenta alguma destas situações no dia a dia, o MeChat é pra você.
           </p>
         </div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {items.map(({ title, Anim }) => (
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {items.map((t) => (
             <div
-              key={title}
-              className="group rounded-2xl border border-border bg-card p-3 flex flex-col gap-3 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 transition-all"
+              key={t}
+              className="rounded-xl border border-border p-4 text-sm font-medium flex items-start gap-2 bg-card"
             >
-              <Anim />
-              <div className="flex items-start gap-2 px-1 pb-1">
-                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-destructive shrink-0" />
-                <p className="text-sm font-medium leading-snug">{title}</p>
-              </div>
+              <span className="mt-1 h-1.5 w-1.5 rounded-full bg-destructive shrink-0" />
+              {t}
             </div>
           ))}
         </div>
@@ -1109,9 +1091,6 @@ function CTA() {
             "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)",
           backgroundSize: "48px 48px, 64px 64px",
         }} />
-      <BrandWatermark />
-      <BrandBubble className="absolute top-10 left-10 opacity-30 hidden md:block" size={72} />
-      <BrandBubble className="absolute bottom-10 right-10 opacity-30 hidden md:block" size={56} delay={0.3} />
       <div className="container-page relative text-center max-w-3xl">
         <h2 className="text-4xl md:text-6xl font-bold leading-tight">
           Solicite uma demonstração do MeChat.
@@ -1120,14 +1099,12 @@ function CTA() {
           Veja na prática como centralizar conversas, organizar oportunidades e vender mais, sem sair do WhatsApp.
         </p>
         <div className="mt-8 flex justify-center">
-          <motion.a
+          <a
             href="#"
             className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-7 py-3.5 font-semibold hover:bg-foreground/90 transition-colors"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.98 }}
           >
             Agendar demonstração <ArrowRight className="h-4 w-4" />
-          </motion.a>
+          </a>
         </div>
       </div>
     </section>
