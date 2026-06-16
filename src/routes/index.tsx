@@ -30,9 +30,19 @@ import {
   Info,
 } from "lucide-react";
 import { useState } from "react";
+import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
+import {
+  CountUp,
+  AnimatedBarH,
+  AnimatedBarV,
+  AnimatedDonut,
+  RevealUp,
+  Stagger,
+  StaggerItem,
+} from "@/components/animations";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -133,10 +143,10 @@ function Hero() {
             </div>
           </div>
 
-          <div className="relative">
+          <RevealUp className="relative" y={56}>
             <div className="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-brand/25 via-transparent to-brand-soft/40 blur-2xl" />
             <InboxMockup />
-          </div>
+          </RevealUp>
         </div>
       </div>
     </section>
@@ -202,7 +212,13 @@ function InboxMockup() {
           </div>
 
           {convos.map((c, i) => (
-            <div key={i} className="px-3 py-3 border-b border-border">
+            <motion.div
+              key={i}
+              className="px-3 py-3 border-b border-border"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.5 + i * 0.13 }}
+            >
               <div className="flex items-start gap-2.5">
                 <div className="relative">
                   <div className={`h-9 w-9 rounded-full ${c.color} text-white grid place-items-center text-[10px] font-semibold`}>
@@ -234,7 +250,7 @@ function InboxMockup() {
                   <ChevronDown className="h-3 w-3 text-muted-foreground" />
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -345,76 +361,78 @@ function SocialProof() {
           </h2>
         </div>
 
-        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <Stagger className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* 21x — multiplier bar */}
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <p className="font-display text-4xl font-bold text-brand-deep">21×</p>
+          <StaggerItem className="rounded-2xl border border-border bg-card p-6 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 transition-all">
+            <p className="font-display text-4xl font-bold text-brand-deep">
+              <CountUp value={21} suffix="×" />
+            </p>
             <p className="mt-1 text-xs text-muted-foreground">
               Mais chances de converter respondendo em até 5 minutos.
             </p>
             <div className="mt-5 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] w-16 text-muted-foreground">5 min</span>
-                <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-brand rounded-full" style={{ width: "100%" }} />
-                </div>
-                <span className="text-[10px] font-semibold w-8 text-right">21×</span>
+                <AnimatedBarH percent={100} className="bg-brand" delay={0.1} />
+                <span className="text-[10px] font-semibold w-8 text-right text-brand-deep">21×</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] w-16 text-muted-foreground">30 min</span>
-                <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-brand/60 rounded-full" style={{ width: "40%" }} />
-                </div>
+                <AnimatedBarH percent={40} className="bg-brand/60" delay={0.25} />
                 <span className="text-[10px] font-semibold w-8 text-right">8×</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] w-16 text-muted-foreground">1 h+</span>
-                <div className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
-                  <div className="h-full bg-brand/30 rounded-full" style={{ width: "8%" }} />
-                </div>
+                <AnimatedBarH percent={8} className="bg-brand/30" delay={0.4} />
                 <span className="text-[10px] font-semibold w-8 text-right">1×</span>
               </div>
             </div>
-          </div>
+          </StaggerItem>
 
           {/* 78% — donut */}
-          <div className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center text-center">
-            <Donut percent={78} />
+          <StaggerItem className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center text-center hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 transition-all">
+            <AnimatedDonut percent={78} />
             <p className="mt-4 text-sm font-semibold">78% dos consumidores</p>
             <p className="text-xs text-muted-foreground mt-1">
               compram da primeira empresa que responde ao contato.
             </p>
-          </div>
+          </StaggerItem>
 
           {/* 87% — donut */}
-          <div className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center text-center">
-            <Donut percent={87} />
+          <StaggerItem className="rounded-2xl border border-border bg-card p-6 flex flex-col items-center text-center hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 transition-all">
+            <AnimatedDonut percent={87} />
             <p className="mt-4 text-sm font-semibold">87% preferem</p>
             <p className="text-xs text-muted-foreground mt-1">
               comprar de empresas que oferecem uma boa experiência.
             </p>
-          </div>
+          </StaggerItem>
 
           {/* 69% — bar comparison */}
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <p className="font-display text-4xl font-bold text-brand-deep">69%</p>
+          <StaggerItem className="rounded-2xl border border-border bg-card p-6 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/5 transition-all">
+            <p className="font-display text-4xl font-bold text-brand-deep">
+              <CountUp value={69} suffix="%" />
+            </p>
             <p className="mt-1 text-xs text-muted-foreground">
               pagariam mais por uma experiência de atendimento melhor.
             </p>
             <div className="mt-6 flex items-end gap-3 h-24">
               <div className="flex-1 flex flex-col items-center gap-1.5">
-                <div className="w-full bg-muted rounded-t-md" style={{ height: "31%" }} />
+                <div className="w-full h-full">
+                  <AnimatedBarV percent={31} className="bg-muted" delay={0.1} />
+                </div>
                 <span className="text-[10px] text-muted-foreground">31%</span>
                 <span className="text-[10px] text-muted-foreground leading-none">Não</span>
               </div>
               <div className="flex-1 flex flex-col items-center gap-1.5">
-                <div className="w-full bg-brand rounded-t-md" style={{ height: "100%" }} />
+                <div className="w-full h-full">
+                  <AnimatedBarV percent={100} className="bg-brand" delay={0.25} />
+                </div>
                 <span className="text-[10px] font-bold text-brand-deep">69%</span>
                 <span className="text-[10px] text-muted-foreground leading-none">Sim</span>
               </div>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
       </div>
     </section>
   );
@@ -554,45 +572,24 @@ function FeatureGrid() {
           </p>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <FeatureCard
-            icon={Users}
-            title="Atendimento colaborativo"
-            description="Múltiplos atendentes, um ou vários números, transferência de conversas, setores e filas."
-            bullets={["Múltiplos atendentes", "Setores e filas", "Transferência de conversas"]}
-          />
-          <FeatureCard
-            icon={Inbox}
-            title="Centralização total"
-            description="Todas as conversas em um único lugar com histórico completo e busca rápida."
-            bullets={["Histórico completo", "Busca rápida", "Visão unificada do cliente"]}
-          />
-          <FeatureCard
-            icon={TrendingUp}
-            title="Gestão de oportunidades"
-            description="Registre leads, acompanhe negociações e converta sem sair da conversa."
-            bullets={["Funil de vendas", "Registre Leads", "Confeccione Propostas"]}
-          />
-          <FeatureCard
-            icon={Bot}
-            title="IA e automação"
-            description="Mensagens automáticas, fluxos, respostas rápidas e assistente de IA integrado."
-            bullets={["Assistente de IA", "Fluxos automatizados", "Agendamento de mensagens"]}
-            note="Recurso com valor extra"
-          />
-          <FeatureCard
-            icon={BarChart3}
-            title="Relatórios e métricas"
-            description="Acompanhe desempenho de cada atendente, fila e canal em tempo real."
-            bullets={["Métricas por atendente", "SLA de resposta", "Produtividade", "E muito mais!"]}
-          />
-          <FeatureCard
-            icon={Instagram}
-            title="Multicanal"
-            description="WhatsApp e Instagram Direct no mesmo ambiente de atendimento."
-            bullets={["WhatsApp", "Instagram Direct"]}
-          />
-        </div>
+        <RevealUp className="mt-12" y={56}>
+          <ConversationMockup />
+        </RevealUp>
+
+        <Stagger className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            { icon: Users, title: "Atendimento colaborativo", description: "Múltiplos atendentes, um ou vários números, transferência de conversas, setores e filas.", bullets: ["Múltiplos atendentes", "Setores e filas", "Transferência de conversas"] },
+            { icon: Inbox, title: "Centralização total", description: "Todas as conversas em um único lugar com histórico completo e busca rápida.", bullets: ["Histórico completo", "Busca rápida", "Visão unificada do cliente"] },
+            { icon: TrendingUp, title: "Gestão de oportunidades", description: "Registre leads, acompanhe negociações e converta sem sair da conversa.", bullets: ["Funil de vendas", "Registre Leads", "Confeccione Propostas"] },
+            { icon: Bot, title: "IA e automação", description: "Mensagens automáticas, fluxos, respostas rápidas e assistente de IA integrado.", bullets: ["Assistente de IA", "Fluxos automatizados", "Agendamento de mensagens"], note: "Recurso com valor extra" },
+            { icon: BarChart3, title: "Relatórios e métricas", description: "Acompanhe desempenho de cada atendente, fila e canal em tempo real.", bullets: ["Métricas por atendente", "SLA de resposta", "Produtividade", "E muito mais!"] },
+            { icon: Instagram, title: "Multicanal", description: "WhatsApp e Instagram Direct no mesmo ambiente de atendimento.", bullets: ["WhatsApp", "Instagram Direct"] },
+          ].map((f) => (
+            <StaggerItem key={f.title}>
+              <FeatureCard icon={f.icon} title={f.title} description={f.description} bullets={f.bullets} note={f.note} />
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );
@@ -716,15 +713,15 @@ function IntegrationDiagram() {
         {[
           { l: "Agenda sincronizada", v: "tempo real" },
           { l: "Leads e contatos", v: "bidirecional" },
-          { l: "Propostas geradas", v: "1 clique" },
+          { l: "Propostas geradas com poucos cliques", v: "" },
           { l: "Funil de vendas", v: "ao vivo" },
         ].map((r) => (
-          <div key={r.l} className="flex items-center justify-between text-sm rounded-lg bg-muted/50 px-4 py-2.5">
+          <div key={r.l} className="flex items-center justify-between text-sm rounded-lg bg-muted/50 px-4 py-2.5 hover:bg-brand/5 transition-colors">
             <span className="flex items-center gap-2">
               <Check className="h-4 w-4 text-brand" />
               {r.l}
             </span>
-            <span className="text-xs font-mono text-brand-deep">{r.v}</span>
+            {r.v && <span className="text-xs font-mono text-brand-deep">{r.v}</span>}
           </div>
         ))}
       </div>
