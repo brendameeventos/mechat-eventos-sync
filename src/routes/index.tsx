@@ -786,15 +786,19 @@ function Automation() {
 function Channels() {
   return (
     <section className="py-24 bg-muted/30 border-y border-border">
-      <div className="container-page grid lg:grid-cols-2 gap-12">
-        <div>
-          <span className="eyebrow">Multicanal</span>
-          <h2 className="mt-4 text-3xl md:text-5xl font-bold">WhatsApp + Instagram, no mesmo lugar.</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Integre WhatsApp e Instagram Direct em uma única central de atendimento. Facilite a gestão das conversas, mantenha o histórico de cada cliente sempre acessível e proporcione uma experiência de atendimento mais ágil, organizada e profissional para sua equipe e seus clientes.
-          </p>
+      <div className="container-page">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="eyebrow">Multicanal</span>
+            <h2 className="mt-4 text-3xl md:text-5xl font-bold">WhatsApp + Instagram, no mesmo lugar.</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Integre WhatsApp e Instagram Direct em uma única central de atendimento. Facilite a gestão das conversas, mantenha o histórico de cada cliente sempre acessível e proporcione uma experiência de atendimento mais ágil, organizada e profissional para sua equipe e seus clientes.
+            </p>
+          </div>
+          <OmnichannelDemo />
         </div>
-        <div className="rounded-2xl border border-border bg-card p-8">
+
+        <div className="mt-16 rounded-2xl border border-border bg-card p-8 max-w-3xl mx-auto">
           <h3 className="text-xl font-semibold flex items-center gap-2">
             <Plug className="h-5 w-5 text-brand" /> Escolha sua conexão WhatsApp
           </h3>
@@ -802,14 +806,14 @@ function Channels() {
             Defina o tipo de conexão que melhor atende ao seu negócio.
           </p>
           <div className="mt-6 grid sm:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-border bg-background p-5">
+            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all">
               <p className="font-semibold flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-brand" /> API Oficial
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-background p-5">
+            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all">
               <p className="font-semibold flex items-center gap-2">
-                <PhoneCall className="h-4 w-4 text-foreground" /> API Não Oficial
+                <PhoneCall className="h-4 w-4 text-brand" /> WhatsApp Starter
               </p>
             </div>
           </div>
@@ -831,6 +835,144 @@ function Channels() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* Omnichannel demo: channel chips slide in and converge into one unified inbox */
+function OmnichannelDemo() {
+  const channels = [
+    {
+      label: "WhatsApp",
+      msg: "Quero saber a disponibilidade pra junho",
+      bg: "bg-[#25D366]",
+      Icon: MessageCircle,
+      fromX: -160,
+      delay: 0.0,
+    },
+    {
+      label: "Instagram",
+      msg: "Vi o post do espaço, vocês fazem aniversário?",
+      bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf]",
+      Icon: Instagram,
+      fromX: 160,
+      delay: 0.25,
+    },
+    {
+      label: "WhatsApp",
+      msg: "Boa tarde! Recebi sua proposta, podemos conversar?",
+      bg: "bg-[#25D366]",
+      Icon: MessageCircle,
+      fromX: -160,
+      delay: 0.5,
+    },
+  ];
+  return (
+    <motion.div
+      className="relative rounded-2xl border border-border bg-card p-6 shadow-xl shadow-brand/5 overflow-hidden"
+      initial={{ opacity: 0, y: 48 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-15% 0px" }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-brand/15 blur-3xl pointer-events-none" />
+
+      {/* Source channels row */}
+      <div className="relative flex items-center justify-between gap-4 pb-6">
+        {[
+          { Icon: MessageCircle, label: "WhatsApp", bg: "bg-[#25D366]" },
+          { Icon: Instagram, label: "Instagram", bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf]" },
+          { Icon: PhoneCall, label: "WhatsApp Starter", bg: "bg-[#1FA855]" },
+        ].map((c, i) => (
+          <motion.div
+            key={c.label}
+            initial={{ opacity: 0, x: i === 1 ? 0 : i === 0 ? -60 : 60, y: i === 1 ? -30 : 0 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, margin: "-15% 0px" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 + i * 0.12 }}
+            className="flex-1 flex flex-col items-center gap-2"
+          >
+            <div className={`h-12 w-12 rounded-2xl ${c.bg} text-white grid place-items-center shadow-lg shadow-brand/10`}>
+              <c.Icon className="h-6 w-6" />
+            </div>
+            <span className="text-[11px] font-medium text-muted-foreground">{c.label}</span>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Convergence lines */}
+      <svg
+        viewBox="0 0 300 60"
+        className="w-full h-12 -mt-2"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id="omni-line" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.72 0.18 47)" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="oklch(0.72 0.18 47)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {[50, 150, 250].map((x, i) => (
+          <motion.path
+            key={x}
+            d={`M ${x} 0 Q ${x} 30 150 60`}
+            stroke="url(#omni-line)"
+            strokeWidth="1.5"
+            fill="none"
+            strokeDasharray="4 4"
+            initial={{ pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 1 }}
+            viewport={{ once: true, margin: "-15% 0px" }}
+            transition={{ duration: 1, delay: 0.5 + i * 0.12, ease: "easeOut" }}
+          />
+        ))}
+      </svg>
+
+      {/* Unified inbox label */}
+      <div className="flex justify-center -mt-1 mb-4">
+        <motion.span
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand text-white text-[10px] font-bold uppercase tracking-wider shadow-md shadow-brand/30"
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-15% 0px" }}
+          transition={{ duration: 0.5, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Inbox className="h-3 w-3" /> Caixa de entrada unificada
+        </motion.span>
+      </div>
+
+      {/* Unified messages list */}
+      <div className="rounded-xl border border-border bg-background overflow-hidden">
+        {channels.map((c, i) => (
+          <motion.div
+            key={i}
+            className="flex items-start gap-3 px-4 py-3 border-b last:border-b-0 border-border"
+            initial={{ opacity: 0, x: c.fromX }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-15% 0px" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 1.15 + c.delay }}
+          >
+            <div className="relative shrink-0">
+              <div className="h-9 w-9 rounded-full bg-muted grid place-items-center text-foreground text-[10px] font-semibold">
+                C{i + 1}
+              </div>
+              <span className={`absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full ${c.bg} grid place-items-center border-2 border-background`}>
+                <c.Icon className="h-2.5 w-2.5 text-white" />
+              </span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold">Cliente {i + 1}</p>
+                <span className="text-[10px] text-muted-foreground">agora</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground truncate">{c.msg}</p>
+            </div>
+            <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-brand/10 text-brand-deep self-center">
+              {c.label}
+            </span>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
   );
 }
 
