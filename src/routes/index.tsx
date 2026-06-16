@@ -415,16 +415,16 @@ function SocialProof() {
             <p className="mt-1 text-xs text-muted-foreground">
               pagariam mais por uma experiência de atendimento melhor.
             </p>
-            <div className="mt-6 flex items-end gap-3 h-24">
-              <div className="flex-1 flex flex-col items-center gap-1.5">
-                <div className="w-full h-full">
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="w-full h-20 flex items-end">
                   <AnimatedBarV percent={31} className="bg-muted" delay={0.1} />
                 </div>
                 <span className="text-[10px] text-muted-foreground">31%</span>
                 <span className="text-[10px] text-muted-foreground leading-none">Não</span>
               </div>
-              <div className="flex-1 flex flex-col items-center gap-1.5">
-                <div className="w-full h-full">
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="w-full h-20 flex items-end">
                   <AnimatedBarV percent={100} className="bg-brand" delay={0.25} />
                 </div>
                 <span className="text-[10px] font-bold text-brand-deep">69%</span>
