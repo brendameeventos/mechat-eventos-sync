@@ -1081,7 +1081,7 @@ function Plans() {
               Para clientes do plano Enterprise
             </p>
             <p className="mt-4 flex items-baseline gap-1">
-              <span className="font-display text-5xl font-bold">R$89,90</span>
+              <span className="font-display text-5xl font-bold">R$<CountUp value={89.9} decimals={2} duration={1.4} /></span>
               <span className="text-sm text-background/70">/mês</span>
             </p>
             <p className="mt-2 text-sm text-background/70">
@@ -1117,7 +1117,7 @@ function Plans() {
               <span className="text-sm text-muted-foreground">/mês</span>
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              O MeChat já está <span className="font-semibold text-foreground">incluso</span> no plano <span className="font-semibold text-foreground">Experts</span> da MeEventos, sem custo adicional.
+              O <span className="font-semibold text-foreground">plano básico</span> do MeChat já está <span className="font-semibold text-foreground">incluso</span> no plano <span className="font-semibold text-foreground">Experts</span> da MeEventos, sem custo adicional.
             </p>
             <ul className="mt-6 space-y-2.5">
               {features.map((f) => (
