@@ -8,6 +8,7 @@ export function CountUp({
   prefix = "",
   decimals = 0,
   duration = 1.6,
+  locale = "pt-BR",
   className,
 }: {
   value: number;
@@ -15,26 +16,27 @@ export function CountUp({
   prefix?: string;
   decimals?: number;
   duration?: number;
+  locale?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const [display, setDisplay] = useState(decimals > 0 ? (0).toFixed(decimals) : "0");
+  const format = (n: number) =>
+    decimals > 0
+      ? n.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+      : Math.round(n).toLocaleString(locale);
+  const [display, setDisplay] = useState(format(0));
 
   useEffect(() => {
     if (!inView) return;
-    const mv = { v: 0 };
-    const controls = animate(mv.v, value, {
+    const controls = animate(0, value, {
       duration,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (latest) => {
-        setDisplay(
-          decimals > 0 ? latest.toFixed(decimals) : Math.round(latest).toString()
-        );
-      },
+      onUpdate: (latest) => setDisplay(format(latest)),
     });
     return () => controls.stop();
-  }, [inView, value, duration, decimals]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, value, duration, decimals, locale]);
 
   return (
     <span ref={ref} className={className}>
