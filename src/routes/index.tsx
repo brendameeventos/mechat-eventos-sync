@@ -34,6 +34,11 @@ import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
+import waBusinessLogo from "@/assets/wa-business.png.asset.json";
+import waStarterLogo from "@/assets/wa-starter.png.asset.json";
+import waVerdeIcon from "@/assets/wa-verde.png.asset.json";
+import waRoxoIcon from "@/assets/wa-roxo.png.asset.json";
+import meCrown from "@/assets/me-crown.png.asset.json";
 import {
   CountUp,
   AnimatedBarH,
