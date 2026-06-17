@@ -692,10 +692,8 @@ function IntegrationDiagram() {
       <div className="grid grid-cols-3 items-center gap-4">
         <div className="rounded-2xl border border-border bg-background p-5 text-center">
           <div className="h-14 mx-auto grid place-items-center">
-            <img src={mechatColor.url} alt="MeChat" className="h-10 w-auto" />
+            <img src={mechatColorV2.url} alt="MeChat" className="h-10 w-auto" />
           </div>
-          <p className="mt-3 font-semibold text-sm">MeChat</p>
-          <p className="text-xs text-muted-foreground">Conversas</p>
         </div>
 
         <div className="flex flex-col items-center text-brand">
@@ -710,8 +708,6 @@ function IntegrationDiagram() {
           <div className="h-14 mx-auto grid place-items-center rounded-xl overflow-hidden">
             <img src={meeventosLogo.url} alt="MeEventos" className="h-12 w-auto rounded-lg" />
           </div>
-          <p className="mt-3 font-semibold text-sm">MeEventos</p>
-          <p className="text-xs text-muted-foreground">Gestão</p>
         </div>
 
       </div>
