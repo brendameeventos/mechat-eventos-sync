@@ -34,6 +34,11 @@ import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
+import waBusinessLogo from "@/assets/wa-business.png.asset.json";
+import waStarterLogo from "@/assets/wa-starter.png.asset.json";
+import waVerdeIcon from "@/assets/wa-verde.png.asset.json";
+import waRoxoIcon from "@/assets/wa-roxo.png.asset.json";
+import meCrown from "@/assets/me-crown.png.asset.json";
 import {
   CountUp,
   AnimatedBarH,
@@ -572,9 +577,6 @@ function FeatureGrid() {
           </p>
         </div>
 
-        <RevealUp className="mt-12" y={56}>
-          <ConversationMockup />
-        </RevealUp>
 
         <Stagger className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
@@ -806,15 +808,11 @@ function Channels() {
             Defina o tipo de conexão que melhor atende ao seu negócio.
           </p>
           <div className="mt-6 grid sm:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all">
-              <p className="font-semibold flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-brand" /> API Oficial
-              </p>
+            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all flex items-center justify-center min-h-[88px]">
+              <img src={waBusinessLogo.url} alt="WhatsApp Business API — API Oficial da Meta" className="h-12 w-auto" />
             </div>
-            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all">
-              <p className="font-semibold flex items-center gap-2">
-                <PhoneCall className="h-4 w-4 text-brand" /> WhatsApp Starter
-              </p>
+            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all flex items-center justify-center min-h-[88px]">
+              <img src={waStarterLogo.url} alt="WhatsApp Starter — API não oficial" className="h-12 w-auto" />
             </div>
           </div>
           <p className="mt-4 text-xs text-muted-foreground italic flex items-start gap-1.5">
@@ -879,21 +877,25 @@ function OmnichannelDemo() {
       {/* Source channels row */}
       <div className="relative flex items-center justify-between gap-4 pb-6">
         {[
-          { Icon: MessageCircle, label: "WhatsApp", bg: "bg-[#25D366]" },
-          { Icon: Instagram, label: "Instagram", bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf]" },
-          { Icon: PhoneCall, label: "WhatsApp Starter", bg: "bg-[#1FA855]" },
+          { type: "img" as const, src: waVerdeIcon.url, label: "WhatsApp" },
+          { type: "icon" as const, Icon: Instagram, label: "Instagram", bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf]" },
+          { type: "img" as const, src: waRoxoIcon.url, label: "WhatsApp Starter" },
         ].map((c, i) => (
           <motion.div
-            key={c.label}
+            key={c.label + i}
             initial={{ opacity: 0, x: i === 1 ? 0 : i === 0 ? -60 : 60, y: i === 1 ? -30 : 0 }}
             whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, margin: "-15% 0px" }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 + i * 0.12 }}
             className="flex-1 flex flex-col items-center gap-2"
           >
-            <div className={`h-12 w-12 rounded-2xl ${c.bg} text-white grid place-items-center shadow-lg shadow-brand/10`}>
-              <c.Icon className="h-6 w-6" />
-            </div>
+            {c.type === "img" ? (
+              <img src={c.src} alt={c.label} className="h-12 w-12 rounded-2xl object-contain shadow-lg shadow-brand/10" />
+            ) : (
+              <div className={`h-12 w-12 rounded-2xl ${c.bg} text-white grid place-items-center shadow-lg shadow-brand/10`}>
+                <c.Icon className="h-6 w-6" />
+              </div>
+            )}
             <span className="text-[11px] font-medium text-muted-foreground">{c.label}</span>
           </motion.div>
         ))}
@@ -1230,6 +1232,26 @@ function CTA() {
             "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)",
           backgroundSize: "48px 48px, 64px 64px",
         }} />
+
+      {/* Scrolling crowns background — right to left */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <motion.div
+          className="absolute top-1/2 left-0 flex gap-24 -translate-y-1/2 whitespace-nowrap"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+          aria-hidden
+        >
+          {Array.from({ length: 12 }).map((_, i) => (
+            <img
+              key={i}
+              src={meCrown.url}
+              alt=""
+              className="h-40 md:h-56 w-auto opacity-15 shrink-0"
+            />
+          ))}
+        </motion.div>
+      </div>
+
       <div className="container-page relative text-center max-w-3xl">
         <h2 className="text-4xl md:text-6xl font-bold leading-tight">
           Solicite uma demonstração do MeChat.
