@@ -690,8 +690,8 @@ function IntegrationDiagram() {
     <div className="relative rounded-3xl border border-border bg-card p-8 shadow-2xl">
       <div className="grid grid-cols-3 items-center gap-4">
         <div className="rounded-2xl border border-border bg-background p-5 text-center">
-          <div className="h-12 w-12 mx-auto rounded-xl bg-brand/10 text-brand-deep grid place-items-center">
-            <MessageCircle className="h-6 w-6" />
+          <div className="h-14 mx-auto grid place-items-center">
+            <img src={mechatColor.url} alt="MeChat" className="h-10 w-auto" />
           </div>
           <p className="mt-3 font-semibold text-sm">MeChat</p>
           <p className="text-xs text-muted-foreground">Conversas</p>
@@ -706,12 +706,13 @@ function IntegrationDiagram() {
         </div>
 
         <div className="rounded-2xl border border-border bg-background p-5 text-center">
-          <div className="h-12 w-12 mx-auto rounded-xl bg-foreground text-background grid place-items-center font-display font-bold">
-            Me
+          <div className="h-14 mx-auto grid place-items-center rounded-xl overflow-hidden">
+            <img src={meeventosLogo.url} alt="MeEventos" className="h-12 w-auto rounded-lg" />
           </div>
           <p className="mt-3 font-semibold text-sm">MeEventos</p>
           <p className="text-xs text-muted-foreground">Gestão</p>
         </div>
+
       </div>
 
       <div className="mt-8 space-y-2">
