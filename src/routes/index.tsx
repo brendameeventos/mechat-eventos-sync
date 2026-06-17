@@ -32,6 +32,9 @@ import {
 import { useState } from "react";
 import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
+import mechatColor from "@/assets/mechat-color.png.asset.json";
+import mechatWhite from "@/assets/mechat-white.png.asset.json";
+import meeventosLogo from "@/assets/meeventos.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
 import waBusinessLogo from "@/assets/wa-business.png.asset.json";
@@ -94,7 +97,7 @@ function Header() {
     <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
       <div className="container-page flex h-16 items-center justify-between">
         <a href="#" className="flex items-center">
-          <img src={mechatLogo.url} alt="MeChat by meeventos" className="h-9 w-auto" />
+          <img src={mechatColor.url} alt="MeChat by meeventos" className="h-9 w-auto" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#recursos" className="hover:text-foreground transition-colors">Recursos</a>
@@ -687,8 +690,8 @@ function IntegrationDiagram() {
     <div className="relative rounded-3xl border border-border bg-card p-8 shadow-2xl">
       <div className="grid grid-cols-3 items-center gap-4">
         <div className="rounded-2xl border border-border bg-background p-5 text-center">
-          <div className="h-12 w-12 mx-auto rounded-xl bg-brand/10 text-brand-deep grid place-items-center">
-            <MessageCircle className="h-6 w-6" />
+          <div className="h-14 mx-auto grid place-items-center">
+            <img src={mechatColor.url} alt="MeChat" className="h-10 w-auto" />
           </div>
           <p className="mt-3 font-semibold text-sm">MeChat</p>
           <p className="text-xs text-muted-foreground">Conversas</p>
@@ -703,12 +706,13 @@ function IntegrationDiagram() {
         </div>
 
         <div className="rounded-2xl border border-border bg-background p-5 text-center">
-          <div className="h-12 w-12 mx-auto rounded-xl bg-foreground text-background grid place-items-center font-display font-bold">
-            Me
+          <div className="h-14 mx-auto grid place-items-center rounded-xl overflow-hidden">
+            <img src={meeventosLogo.url} alt="MeEventos" className="h-12 w-auto rounded-lg" />
           </div>
           <p className="mt-3 font-semibold text-sm">MeEventos</p>
           <p className="text-xs text-muted-foreground">Gestão</p>
         </div>
+
       </div>
 
       <div className="mt-8 space-y-2">
@@ -1279,7 +1283,7 @@ function Footer() {
     <footer className="bg-foreground text-background/70 py-12">
       <div className="container-page grid md:grid-cols-3 gap-8">
         <div>
-          <img src={mechatLogo.url} alt="MeChat by meeventos" className="h-9 w-auto brightness-0 invert" />
+          <img src={mechatWhite.url} alt="MeChat by meeventos" className="h-9 w-auto" />
           <p className="mt-4 text-sm">
             Atendimento, vendas e gestão em uma única plataforma. Integrado à MeEventos.
           </p>
