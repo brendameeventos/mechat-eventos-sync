@@ -808,15 +808,11 @@ function Channels() {
             Defina o tipo de conexão que melhor atende ao seu negócio.
           </p>
           <div className="mt-6 grid sm:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all">
-              <p className="font-semibold flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-brand" /> API Oficial
-              </p>
+            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all flex items-center justify-center min-h-[88px]">
+              <img src={waBusinessLogo.url} alt="WhatsApp Business API — API Oficial da Meta" className="h-12 w-auto" />
             </div>
-            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all">
-              <p className="font-semibold flex items-center gap-2">
-                <PhoneCall className="h-4 w-4 text-brand" /> WhatsApp Starter
-              </p>
+            <div className="rounded-xl border border-border bg-background p-5 hover:border-brand/40 hover:shadow-md hover:shadow-brand/5 transition-all flex items-center justify-center min-h-[88px]">
+              <img src={waStarterLogo.url} alt="WhatsApp Starter — API não oficial" className="h-12 w-auto" />
             </div>
           </div>
           <p className="mt-4 text-xs text-muted-foreground italic flex items-start gap-1.5">
