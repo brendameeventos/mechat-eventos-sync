@@ -32,6 +32,9 @@ import {
 import { useState } from "react";
 import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
+import mechatColor from "@/assets/mechat-color.png.asset.json";
+import mechatWhite from "@/assets/mechat-white.png.asset.json";
+import meeventosLogo from "@/assets/meeventos.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
 import metaPartnerBadge from "@/assets/meta-business-partner.png.asset.json";
 import waBusinessLogo from "@/assets/wa-business.png.asset.json";
