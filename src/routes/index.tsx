@@ -877,21 +877,25 @@ function OmnichannelDemo() {
       {/* Source channels row */}
       <div className="relative flex items-center justify-between gap-4 pb-6">
         {[
-          { Icon: MessageCircle, label: "WhatsApp", bg: "bg-[#25D366]" },
-          { Icon: Instagram, label: "Instagram", bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf]" },
-          { Icon: PhoneCall, label: "WhatsApp Starter", bg: "bg-[#1FA855]" },
+          { type: "img" as const, src: waVerdeIcon.url, label: "WhatsApp" },
+          { type: "icon" as const, Icon: Instagram, label: "Instagram", bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf]" },
+          { type: "img" as const, src: waRoxoIcon.url, label: "WhatsApp Starter" },
         ].map((c, i) => (
           <motion.div
-            key={c.label}
+            key={c.label + i}
             initial={{ opacity: 0, x: i === 1 ? 0 : i === 0 ? -60 : 60, y: i === 1 ? -30 : 0 }}
             whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, margin: "-15% 0px" }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 + i * 0.12 }}
             className="flex-1 flex flex-col items-center gap-2"
           >
-            <div className={`h-12 w-12 rounded-2xl ${c.bg} text-white grid place-items-center shadow-lg shadow-brand/10`}>
-              <c.Icon className="h-6 w-6" />
-            </div>
+            {c.type === "img" ? (
+              <img src={c.src} alt={c.label} className="h-12 w-12 rounded-2xl object-contain shadow-lg shadow-brand/10" />
+            ) : (
+              <div className={`h-12 w-12 rounded-2xl ${c.bg} text-white grid place-items-center shadow-lg shadow-brand/10`}>
+                <c.Icon className="h-6 w-6" />
+              </div>
+            )}
             <span className="text-[11px] font-medium text-muted-foreground">{c.label}</span>
           </motion.div>
         ))}
