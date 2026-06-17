@@ -577,9 +577,6 @@ function FeatureGrid() {
           </p>
         </div>
 
-        <RevealUp className="mt-12" y={56}>
-          <ConversationMockup />
-        </RevealUp>
 
         <Stagger className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
