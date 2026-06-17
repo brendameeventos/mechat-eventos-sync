@@ -97,7 +97,7 @@ function Header() {
     <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
       <div className="container-page flex h-16 items-center justify-between">
         <a href="#" className="flex items-center">
-          <img src={mechatLogo.url} alt="MeChat by meeventos" className="h-9 w-auto" />
+          <img src={mechatColor.url} alt="MeChat by meeventos" className="h-9 w-auto" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#recursos" className="hover:text-foreground transition-colors">Recursos</a>
