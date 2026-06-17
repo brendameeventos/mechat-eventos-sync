@@ -1232,6 +1232,26 @@ function CTA() {
             "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)",
           backgroundSize: "48px 48px, 64px 64px",
         }} />
+
+      {/* Scrolling crowns background — right to left */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <motion.div
+          className="absolute top-1/2 left-0 flex gap-24 -translate-y-1/2 whitespace-nowrap"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+          aria-hidden
+        >
+          {Array.from({ length: 12 }).map((_, i) => (
+            <img
+              key={i}
+              src={meCrown.url}
+              alt=""
+              className="h-40 md:h-56 w-auto opacity-15 shrink-0"
+            />
+          ))}
+        </motion.div>
+      </div>
+
       <div className="container-page relative text-center max-w-3xl">
         <h2 className="text-4xl md:text-6xl font-bold leading-tight">
           Solicite uma demonstração do MeChat.
