@@ -1283,7 +1283,7 @@ function Footer() {
     <footer className="bg-foreground text-background/70 py-12">
       <div className="container-page grid md:grid-cols-3 gap-8">
         <div>
-          <img src={mechatLogo.url} alt="MeChat by meeventos" className="h-9 w-auto brightness-0 invert" />
+          <img src={mechatWhite.url} alt="MeChat by meeventos" className="h-9 w-auto" />
           <p className="mt-4 text-sm">
             Atendimento, vendas e gestão em uma única plataforma. Integrado à MeEventos.
           </p>
