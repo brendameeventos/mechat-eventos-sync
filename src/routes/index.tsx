@@ -32,8 +32,9 @@ import {
 import { useState } from "react";
 import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
-import mechatColor from "@/assets/mechat-color.png.asset.json";
-import mechatColorV2 from "@/assets/mechat-color-v2.png.asset.json";
+import mechatHeader from "@/assets/mechat-header.png.asset.json";
+import mechatNativo from "@/assets/mechat-nativo.png.asset.json";
+import meCrownV2 from "@/assets/me-crown-v2.png.asset.json";
 import mechatWhite from "@/assets/mechat-white.png.asset.json";
 import meeventosLogo from "@/assets/meeventos.png.asset.json";
 import mechatGif from "@/assets/mechat-conversation.gif.asset.json";
@@ -42,7 +43,7 @@ import waBusinessLogo from "@/assets/wa-business.png.asset.json";
 import waStarterLogo from "@/assets/wa-starter.png.asset.json";
 import waVerdeIcon from "@/assets/wa-verde.png.asset.json";
 import waRoxoIcon from "@/assets/wa-roxo.png.asset.json";
-import meCrown from "@/assets/me-crown.png.asset.json";
+
 import {
   CountUp,
   AnimatedBarH,
@@ -97,8 +98,8 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border">
       <div className="container-page flex h-16 items-center justify-between">
-        <a href="#" className="flex items-center">
-          <img src={mechatColor.url} alt="MeChat by meeventos" className="h-9 w-auto" />
+        <a href="#" className="flex items-center -ml-2">
+          <img src={mechatHeader.url} alt="MeChat by meeventos" className="h-10 w-auto" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           <a href="#recursos" className="hover:text-foreground transition-colors">Recursos</a>
@@ -692,7 +693,7 @@ function IntegrationDiagram() {
       <div className="grid grid-cols-3 items-center gap-4">
         <div className="rounded-2xl border border-border bg-background p-5 text-center">
           <div className="h-14 mx-auto grid place-items-center">
-            <img src={mechatColorV2.url} alt="MeChat" className="h-10 w-auto" />
+            <img src={mechatNativo.url} alt="MeChat" className="h-10 w-auto" />
           </div>
         </div>
 
@@ -1056,6 +1057,7 @@ function Plans() {
     "Integração MeEventos",
     "Funil de Vendas",
     "Propostas",
+    "Consulta de Datas",
   ];
   const addons = [
     "Canais adicionais",
@@ -1239,13 +1241,13 @@ function CTA() {
         <motion.div
           className="absolute top-1/2 left-0 flex gap-24 -translate-y-1/2 whitespace-nowrap"
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+          transition={{ duration: 18, ease: "linear", repeat: Infinity }}
           aria-hidden
         >
           {Array.from({ length: 12 }).map((_, i) => (
             <img
               key={i}
-              src={meCrown.url}
+              src={meCrownV2.url}
               alt=""
               className="h-40 md:h-56 w-auto opacity-15 shrink-0"
             />
