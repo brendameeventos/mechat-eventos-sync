@@ -43,7 +43,7 @@ import waBusinessLogo from "@/assets/wa-business.png.asset.json";
 import waStarterLogo from "@/assets/wa-starter.png.asset.json";
 import waVerdeIcon from "@/assets/wa-verde.png.asset.json";
 import waRoxoIcon from "@/assets/wa-roxo.png.asset.json";
-import meCrown from "@/assets/me-crown.png.asset.json";
+
 import {
   CountUp,
   AnimatedBarH,
