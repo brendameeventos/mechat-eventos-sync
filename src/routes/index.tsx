@@ -695,7 +695,7 @@ function IntegrationDiagram() {
       <div className="grid grid-cols-3 items-center gap-4">
         <div className="rounded-2xl border border-border bg-background p-5 text-center">
           <div className="h-14 mx-auto grid place-items-center">
-            <img src={mechatColorV2.url} alt="MeChat" className="h-10 w-auto" />
+            <img src={mechatNativo.url} alt="MeChat" className="h-10 w-auto" />
           </div>
         </div>
 
@@ -1059,6 +1059,7 @@ function Plans() {
     "Integração MeEventos",
     "Funil de Vendas",
     "Propostas",
+    "Consulta de Datas",
   ];
   const addons = [
     "Canais adicionais",
@@ -1242,13 +1243,13 @@ function CTA() {
         <motion.div
           className="absolute top-1/2 left-0 flex gap-24 -translate-y-1/2 whitespace-nowrap"
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+          transition={{ duration: 18, ease: "linear", repeat: Infinity }}
           aria-hidden
         >
           {Array.from({ length: 12 }).map((_, i) => (
             <img
               key={i}
-              src={meCrown.url}
+              src={meCrownV2.url}
               alt=""
               className="h-40 md:h-56 w-auto opacity-15 shrink-0"
             />
