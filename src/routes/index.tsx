@@ -32,8 +32,6 @@ import {
 import { useState } from "react";
 import { motion } from "motion/react";
 import mechatLogo from "@/assets/mechat-logo.png.asset.json";
-import mechatColor from "@/assets/mechat-color.png.asset.json";
-import mechatColorV2 from "@/assets/mechat-color-v2.png.asset.json";
 import mechatHeader from "@/assets/mechat-header.png.asset.json";
 import mechatNativo from "@/assets/mechat-nativo.png.asset.json";
 import meCrownV2 from "@/assets/me-crown-v2.png.asset.json";
